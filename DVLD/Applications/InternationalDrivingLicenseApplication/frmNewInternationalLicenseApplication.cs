@@ -19,7 +19,6 @@ namespace DVLD.Applications.InternationalDrivingLicenseApplication
     {
         int _LocalLicenseID = -1;
         clsInternationalLicense _InternationalLicense;
-        clsApplication _Application;
         public frmNewInternationalLicenseApplication()
         {
             InitializeComponent();
@@ -30,28 +29,18 @@ namespace DVLD.Applications.InternationalDrivingLicenseApplication
             if (ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.LicenseClassID != 3)
             {
                 MessageBox.Show($"Selected license should be class 3 ", "Invalid License Class", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                btnIssue.Enabled = false;
                 return false;
             }
-            else
-            {
-                btnIssue.Enabled = true;
                 return true;
-            }
         }
         bool _HandleIsLicenseActive()
         {
             if (!ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.IsActive)
             {
                 MessageBox.Show($"this License Is Not Active ", "Not Active", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                btnIssue.Enabled = false;
                 return false;
             }
-            else
-            {
-                btnIssue.Enabled = true;
                 return true;
-            }
         }
         bool _HandleIsLicenseDetained()
         {
@@ -61,11 +50,7 @@ namespace DVLD.Applications.InternationalDrivingLicenseApplication
                 btnIssue.Enabled = false;
                 return false;
             }
-            else
-            {
-                btnIssue.Enabled = true;
-                return true;
-            }
+            return true;
         }
 
         bool _HandleIsLicenseExpired()
@@ -76,30 +61,31 @@ namespace DVLD.Applications.InternationalDrivingLicenseApplication
                 btnIssue.Enabled = false;
                 return false;
             }
-            else
-            {
-                btnIssue.Enabled = true;
-                return true;
-            }
+            return true;
         }
         private void ctrlLocalDriverLicenseInfoWithFilter1_OnLicenseSelected(int obj)
         {
             _LocalLicenseID = obj;
-            if(_LocalLicenseID == -1)
-            {
-                btnIssue.Enabled = false;
-                lbllShowLicensesHistory.Enabled = false;
-                llblShowLicenseInfo.Enabled = false;
-                ctrlInternationalDrivingLicenseApplicationInfo1.ResetDefultValues();
-                return;
-            }
+  
+             lbllShowLicensesHistory.Enabled = (_LocalLicenseID != -1);
+
+            //show Local License ID in l.LicenseID lable On Screen.
             ctrlInternationalDrivingLicenseApplicationInfo1.LocalLicenseID = _LocalLicenseID;
 
+            // if Local License Not Found.
+            if (_LocalLicenseID == -1) 
+                return; 
+
+
+
+            if (!_HandleLicenseClass())
+                return;
+
             _InternationalLicense = clsInternationalLicense.FindByDriverID(ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.DriverID);
+
             if(_InternationalLicense != null)
             {
                 MessageBox.Show("This person was already issued an international license.", "Already Issued", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                btnIssue.Enabled = false;
                 llblShowLicenseInfo.Enabled = true;
                 lbllShowLicensesHistory.Enabled = true;
                 return;
@@ -110,9 +96,6 @@ namespace DVLD.Applications.InternationalDrivingLicenseApplication
                 llblShowLicenseInfo.Enabled = false;
             }
 
-            if (!_HandleLicenseClass())
-                return;
-
             if (!_HandleIsLicenseActive())
                 return;
 
@@ -121,6 +104,8 @@ namespace DVLD.Applications.InternationalDrivingLicenseApplication
 
             if (!_HandleIsLicenseDetained())
                 return;
+
+            btnIssue.Enabled = true;
         }
 
         private void ctrlLocalDriverLicenseInfoWithFilter1_FindClick(object sender, EventArgs e)
@@ -149,44 +134,42 @@ namespace DVLD.Applications.InternationalDrivingLicenseApplication
         {
             if (ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense == null)
             {
-                MessageBox.Show("Error: Select Local License First.", "Local License", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error: Select Valid Local License.", "Local License", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             if (DialogResult.No == MessageBox.Show("are you sure you want to issue License ?", "Issue Licenes", MessageBoxButtons.YesNo, MessageBoxIcon.Question))
                 return;
 
-            _Application = new clsApplication();
-
-            _Application.ApplicantPersonID = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.DriverInfo.PersonID;
-            _Application.ApplicationDate = DateTime.Now;
-            _Application.ApplicationTypeID = ctrlInternationalDrivingLicenseApplicationInfo1.ApplicationType.ApplicationTypeID;
-            _Application.ApplicationStatus = clsApplication.enApplicationStatus.Completed;
-            _Application.LastStatusDate = _Application.ApplicationDate;
-            _Application.CreatedByUserID = clsGlobal.CurrentUser.UserID;
-            if (!_Application.Save())
-            {
-                MessageBox.Show("Error: Application was not saved.", "Save Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            ctrlInternationalDrivingLicenseApplicationInfo1.ApplicationID = _Application.ApplicationID;
-
             _InternationalLicense = new clsInternationalLicense();
 
-            _InternationalLicense.ApplicationID = _Application.ApplicationID;
+
+            _InternationalLicense.ApplicantPersonID = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.DriverInfo.PersonID;
+            _InternationalLicense.ApplicationDate = DateTime.Now;
+            _InternationalLicense.ApplicationStatus = clsApplication.enApplicationStatus.Completed;
+            _InternationalLicense.LastStatusDate = DateTime.Now;
+            _InternationalLicense.PaidFees = ctrlInternationalDrivingLicenseApplicationInfo1.ApplicationType.ApplicationFees;
+            _InternationalLicense.CreatedByUserID = clsGlobal.CurrentUser.UserID;
+
             _InternationalLicense.DriverID = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.DriverID;
             _InternationalLicense.IssuedUsingLocalLicenseID = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.LicenseID;
             _InternationalLicense.IssueDate = DateTime.Now;
             _InternationalLicense.ExpirationDate = DateTime.Now.AddYears(1);
-            _InternationalLicense.IsActive = true;
-            _InternationalLicense.CreatedByUserID = clsGlobal.CurrentUser.UserID;
+            
+
 
             if (!_InternationalLicense.Save())
             {
                 MessageBox.Show("Failed to issue the International License.", "Issue Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
+            ctrlInternationalDrivingLicenseApplicationInfo1.ApplicationID = _InternationalLicense.ApplicationID;
             ctrlInternationalDrivingLicenseApplicationInfo1.InternationalLicenseID = _InternationalLicense.InternationalLicenseID;
+
+            MessageBox.Show($"International License Issued Successfully with ID {_InternationalLicense.ApplicationID}.", "Issue Failed", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            
+
+            ctrlLocalDriverLicenseInfoWithFilter1.FilterEnabled = false;
 
             btnIssue.Enabled = false;
             llblShowLicenseInfo.Enabled = true;

@@ -79,12 +79,16 @@ namespace DVLD.Licenses.Local_License.Controls
         }
         private void txtSearch_Validating(object sender, CancelEventArgs e)
         {
-            if (string.IsNullOrEmpty(txtSearch.Text))
+            if (string.IsNullOrEmpty(txtSearch.Text.Trim()))
             {
+                e.Cancel = true;
                 errorProvider1.SetError(txtSearch, "Field cannot be empty.");
             }
             else
+            {
+                e.Cancel = false;
                 errorProvider1.SetError(txtSearch, "");
+            }
         }
         public void txtSearchFoucs()
         {

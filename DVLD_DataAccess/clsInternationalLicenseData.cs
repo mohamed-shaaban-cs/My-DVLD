@@ -118,9 +118,9 @@ namespace DVLD_DataAccess
         {
             int InsertedID = -1;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-            string query = @"Update InternatinoalLicenses
+            string query = @"Update InternationalLicenses
                              Set IsActive = 0
-                             DriverID = @DriverID;
+                             Where DriverID = @DriverID;
 
                              INSERT INTO InternationalLicenses ([ApplicationID], [DriverID], [IssuedUsingLocalLicenseID]
                                                                 , [IssueDate], [ExpirationDate], [IsActive], [CreatedByUserID])

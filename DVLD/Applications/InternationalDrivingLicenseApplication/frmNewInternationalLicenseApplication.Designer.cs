@@ -52,6 +52,7 @@
             // 
             this.btnIssue.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(133)))), ((int)(((byte)(198)))));
             this.btnIssue.CausesValidation = false;
+            this.btnIssue.Enabled = false;
             this.btnIssue.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnIssue.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnIssue.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
@@ -83,6 +84,7 @@
             // lbllShowLicensesHistory
             // 
             this.lbllShowLicensesHistory.AutoSize = true;
+            this.lbllShowLicensesHistory.Enabled = false;
             this.lbllShowLicensesHistory.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbllShowLicensesHistory.Location = new System.Drawing.Point(12, 862);
             this.lbllShowLicensesHistory.Name = "lbllShowLicensesHistory";
@@ -95,6 +97,7 @@
             // llblShowLicenseInfo
             // 
             this.llblShowLicenseInfo.AutoSize = true;
+            this.llblShowLicenseInfo.Enabled = false;
             this.llblShowLicenseInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.llblShowLicenseInfo.Location = new System.Drawing.Point(199, 862);
             this.llblShowLicenseInfo.Name = "llblShowLicenseInfo";

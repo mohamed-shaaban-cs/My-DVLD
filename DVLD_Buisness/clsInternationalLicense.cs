@@ -30,7 +30,6 @@ namespace DVLD_BusinessLogic
         public DateTime IssueDate { get; set; }
         public DateTime ExpirationDate { get; set; }
         public bool IsActive { get; set; }
-        public int CreatedByUserID { get; set; }
 
 
         // Default Constructor للمستخدم الجديد
@@ -42,10 +41,12 @@ namespace DVLD_BusinessLogic
             this.IssuedUsingLocalLicenseID = -1;
             this.IssueDate = DateTime.Now;
             this.ExpirationDate = DateTime.Now;
-            this.IsActive = false;
+            this.IsActive = true;
             this.CreatedByUserID = -1;
 
+
             Mode = enMode.AddNew;
+            base.ApplicationTypeID = (int)enApplicationType.NewInternationalLicense;
         }
 
         // Parameterized Constructor لتحميل بيانات موجودة
@@ -128,7 +129,7 @@ namespace DVLD_BusinessLogic
             base.Mode = (clsApplication.enMode)this.Mode;
             if (!base.Save())
                 return false;
-
+ 
             switch (Mode)
             {
                 case enMode.AddNew:
