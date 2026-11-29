@@ -68,9 +68,9 @@
             "All",
             "Yes",
             "No"});
-            this.cbIsActive.Location = new System.Drawing.Point(328, 221);
+            this.cbIsActive.Location = new System.Drawing.Point(342, 221);
             this.cbIsActive.Name = "cbIsActive";
-            this.cbIsActive.Size = new System.Drawing.Size(148, 28);
+            this.cbIsActive.Size = new System.Drawing.Size(148, 33);
             this.cbIsActive.TabIndex = 34;
             this.cbIsActive.SelectedIndexChanged += new System.EventHandler(this.cbIsActive_SelectedIndexChanged);
             // 
@@ -116,6 +116,7 @@
             dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvList.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            this.dgvList.RowHeadersWidth = 51;
             this.dgvList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvList.Size = new System.Drawing.Size(1252, 330);
             this.dgvList.TabIndex = 2;
@@ -124,6 +125,7 @@
             // 
             this.contextMenuStrip1.BackColor = System.Drawing.Color.LightSlateGray;
             this.contextMenuStrip1.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.contextMenuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.showDetailsToolStripMenuItem,
             this.toolStripSeparator2,
@@ -131,7 +133,7 @@
             this.toolStripSeparator6,
             this.ShowPersonLicenseHistory});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(281, 130);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(340, 130);
             // 
             // showDetailsToolStripMenuItem
             // 
@@ -140,7 +142,7 @@
             this.showDetailsToolStripMenuItem.Image = global::DVLD.Properties.Resources.PersonDetails_32;
             this.showDetailsToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.showDetailsToolStripMenuItem.Name = "showDetailsToolStripMenuItem";
-            this.showDetailsToolStripMenuItem.Size = new System.Drawing.Size(280, 38);
+            this.showDetailsToolStripMenuItem.Size = new System.Drawing.Size(339, 38);
             this.showDetailsToolStripMenuItem.Text = "Show Person Details";
             this.showDetailsToolStripMenuItem.Click += new System.EventHandler(this.showDetailsToolStripMenuItem_Click);
             // 
@@ -149,28 +151,28 @@
             this.toolStripSeparator2.BackColor = System.Drawing.Color.SteelBlue;
             this.toolStripSeparator2.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(277, 6);
+            this.toolStripSeparator2.Size = new System.Drawing.Size(336, 6);
             // 
             // ShowLicense
             // 
             this.ShowLicense.Image = global::DVLD.Properties.Resources.License_View_32;
             this.ShowLicense.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.ShowLicense.Name = "ShowLicense";
-            this.ShowLicense.Size = new System.Drawing.Size(280, 38);
+            this.ShowLicense.Size = new System.Drawing.Size(339, 38);
             this.ShowLicense.Text = "Show License Details";
             this.ShowLicense.Click += new System.EventHandler(this.ShowLicense_Click);
             // 
             // toolStripSeparator6
             // 
             this.toolStripSeparator6.Name = "toolStripSeparator6";
-            this.toolStripSeparator6.Size = new System.Drawing.Size(277, 6);
+            this.toolStripSeparator6.Size = new System.Drawing.Size(336, 6);
             // 
             // ShowPersonLicenseHistory
             // 
             this.ShowPersonLicenseHistory.Image = global::DVLD.Properties.Resources.PersonLicenseHistory_32;
             this.ShowPersonLicenseHistory.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.ShowPersonLicenseHistory.Name = "ShowPersonLicenseHistory";
-            this.ShowPersonLicenseHistory.Size = new System.Drawing.Size(280, 38);
+            this.ShowPersonLicenseHistory.Size = new System.Drawing.Size(339, 38);
             this.ShowPersonLicenseHistory.Text = "Show Person License History";
             this.ShowPersonLicenseHistory.Click += new System.EventHandler(this.ShowPersonLicenseHistory_Click);
             // 
@@ -181,7 +183,7 @@
             this.lblRecordsCount.ForeColor = System.Drawing.Color.White;
             this.lblRecordsCount.Location = new System.Drawing.Point(133, 609);
             this.lblRecordsCount.Name = "lblRecordsCount";
-            this.lblRecordsCount.Size = new System.Drawing.Size(20, 24);
+            this.lblRecordsCount.Size = new System.Drawing.Size(26, 29);
             this.lblRecordsCount.TabIndex = 32;
             this.lblRecordsCount.Text = "4";
             // 
@@ -192,7 +194,7 @@
             this.label3.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label3.Location = new System.Drawing.Point(13, 607);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(129, 24);
+            this.label3.Size = new System.Drawing.Size(160, 29);
             this.label3.TabIndex = 29;
             this.label3.Text = "# Records :  ";
             // 
@@ -200,9 +202,9 @@
             // 
             this.tbSeach.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tbSeach.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbSeach.Location = new System.Drawing.Point(327, 222);
+            this.tbSeach.Location = new System.Drawing.Point(341, 222);
             this.tbSeach.Name = "tbSeach";
-            this.tbSeach.Size = new System.Drawing.Size(261, 26);
+            this.tbSeach.Size = new System.Drawing.Size(261, 30);
             this.tbSeach.TabIndex = 28;
             this.tbSeach.TextChanged += new System.EventHandler(this.tbSeach_TextChanged);
             this.tbSeach.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.tbSeach_KeyPress);
@@ -215,7 +217,7 @@
             this.label2.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label2.Location = new System.Drawing.Point(13, 224);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(85, 20);
+            this.label2.Size = new System.Drawing.Size(104, 25);
             this.label2.TabIndex = 27;
             this.label2.Text = "Filter By :";
             // 
@@ -232,9 +234,9 @@
             "Driver ID",
             "Local License ID",
             "Is Active"});
-            this.cbFilters.Location = new System.Drawing.Point(104, 221);
+            this.cbFilters.Location = new System.Drawing.Point(118, 221);
             this.cbFilters.Name = "cbFilters";
-            this.cbFilters.Size = new System.Drawing.Size(217, 28);
+            this.cbFilters.Size = new System.Drawing.Size(217, 33);
             this.cbFilters.TabIndex = 26;
             this.cbFilters.SelectedIndexChanged += new System.EventHandler(this.cbFilters_SelectedIndexChanged);
             // 
@@ -245,7 +247,7 @@
             this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.Location = new System.Drawing.Point(379, 152);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(536, 41);
+            this.label1.Size = new System.Drawing.Size(673, 52);
             this.label1.TabIndex = 25;
             this.label1.Text = "International License Applications";
             // 
