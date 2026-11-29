@@ -18,38 +18,34 @@ namespace DVLD.Applications.RenewLicenseApplication
 {
     public partial class frmRenewLocalLicenseApplication : Form
     {
-        int _LicenseID = -1;
-        clsApplication _Application = new clsApplication();
-        clsLicense _NewLicense;
-        
+
+        clsLicense NewLicense;
         public frmRenewLocalLicenseApplication()
         {
             InitializeComponent();
-            _Application.ApplicationTypeID = (int)clsApplication.enApplicationType.RenewDrivingLicense;
         }
 
         private void frmRenewLocalLicenseApplication_Load(object sender, EventArgs e)
         {
-            lblOldLicenseID.Text = "[????]";
-            lblRenewLicenseID.Text = "[????]";
-            lblR_L_ApplicationID.Text = "[????]";
+            ctrlLocalDriverLicenseInfoWithFilter1.txtSearchFoucs();
+
 
             lblApplciationDate.Text = DateTime.Now.ToString("yyyy-MMM-dd");
             lblIssueDate.Text = lblApplciationDate.Text;
             lblExpirationDate.Text = "[???]";
-            lblApplicationFees.Text = _Application.ApplicationTypeInfo.ApplicationFees.ToString();
+            lblApplicationFees.Text = clsApplicationType.Find((int)clsApplication.enApplicationType.RenewDrivingLicense).ApplicationFees.ToString();
             lblCreatedByUserName.Text = clsGlobal.CurrentUser.UserName;
         }
 
         private void ctrlLocalDriverLicenseInfoWithFilter1_OnLicenseSelected(int obj)
         {
-            _LicenseID = obj;
+            int LicenseID = obj;
 
-            lbllShowLicensesHistory.Enabled = (_LicenseID != -1);
+            lbllShowLicensesHistory.Enabled = (LicenseID != -1);
 
-            lblOldLicenseID.Text = _LicenseID.ToString();
+            lblOldLicenseID.Text = LicenseID.ToString();
 
-            if (_LicenseID == -1)
+            if (LicenseID == -1)
                 return;
 
             if (!ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.IsLicenseExpired())
@@ -71,11 +67,10 @@ namespace DVLD.Applications.RenewLicenseApplication
                 return;
             }
 
-            clsLicenseClass LicenseClass = clsLicenseClass.Find(ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.LicenseClassID);
-            lblLicenseFees.Text = LicenseClass.ClassFees.ToString();
-            lblTotalFees.Text = (LicenseClass.ClassFees + _Application.ApplicationTypeInfo.ApplicationFees).ToString();
+            lblLicenseFees.Text = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.LicenseClassInfo.ClassFees.ToString();
+            lblTotalFees.Text = (ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.LicenseClassInfo.ClassFees + clsApplicationType.Find((int)clsApplication.enApplicationType.RenewDrivingLicense).ApplicationFees).ToString();
 
-            lblExpirationDate.Text = DateTime.Now.AddYears(LicenseClass.DefaultValidityLength).ToString("yyyy-MMM-dd");
+            lblExpirationDate.Text = DateTime.Now.AddYears(ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.LicenseClassInfo.DefaultValidityLength).ToString("yyyy-MMM-dd");
             tbNotes.Text = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.Notes;
 
             btnRenew.Enabled = true;
@@ -86,46 +81,19 @@ namespace DVLD.Applications.RenewLicenseApplication
             if (DialogResult.No == MessageBox.Show("are you sure you want to Renew License ?", "Renew Licenes", MessageBoxButtons.YesNo, MessageBoxIcon.Question))
                 return;
 
-            _Application.ApplicantPersonID = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.DriverInfo.PersonID;
-            _Application.ApplicationDate = DateTime.Now;
-            _Application.ApplicationStatus = clsApplication.enApplicationStatus.Completed;
-            _Application.LastStatusDate = DateTime.Now;
-            _Application.PaidFees = _Application.ApplicationTypeInfo.ApplicationFees;
-            _Application.CreatedByUserID = clsGlobal.CurrentUser.UserID;
-
-            if(!_Application.Save())
-            {
-                    MessageBox.Show("Failed to save Application.", "Renew Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-            }
-
-            lblR_L_ApplicationID.Text = _Application.ApplicationID.ToString();
-
-            _NewLicense = new clsLicense();
-            clsLicenseClass LicenseClass = clsLicenseClass.Find(ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.LicenseClassID);
-
-            _NewLicense.ApplicationID = _Application.ApplicationID;
-            _NewLicense.DriverID = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.DriverID;
-            _NewLicense.LicenseClassID = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.LicenseClassID;
-            _NewLicense.IssueDate = DateTime.Now;
-            _NewLicense.ExpirationDate = DateTime.Now.AddYears(LicenseClass.DefaultValidityLength);
-            _NewLicense.Notes = tbNotes.Text.Trim();
-            _NewLicense.PaidFees = LicenseClass.ClassFees;
-            _NewLicense.IsActive = true;
-            _NewLicense.IssueReason = clsLicense.enIssueReason.Renew;
-            _NewLicense.CreatedByUserID = clsGlobal.CurrentUser.UserID;
+            NewLicense = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.RenewLicense(tbNotes.Text,clsGlobal.CurrentUser.UserID);
 
 
-            if(!_NewLicense.Save())
+            if(NewLicense == null )
             {
                 MessageBox.Show("Failed To Renew License.", "Renew Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            lblRenewLicenseID.Text = _NewLicense.LicenseID.ToString();
 
-            MessageBox.Show($"International License Issued Successfully with ID {_NewLicense.ApplicationID}.", "Issue Failed", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            lblR_L_ApplicationID.Text = NewLicense.ApplicationID.ToString();
+            lblRenewLicenseID.Text = NewLicense.LicenseID.ToString();
 
-            ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.DeactivateCurrentLicense();
+            MessageBox.Show($"International License Issued Successfully with ID {NewLicense.ApplicationID}.", "Issue Failed", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             ctrlLocalDriverLicenseInfoWithFilter1.FilterEnabled = false;
 
@@ -140,13 +108,13 @@ namespace DVLD.Applications.RenewLicenseApplication
 
         private void lbllShowLicensesHistory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmLicenseDriverHistory frm = new frmLicenseDriverHistory(_Application.ApplicantPersonID);
+            frmLicenseDriverHistory frm = new frmLicenseDriverHistory(NewLicense.DriverInfo.PersonID);
             frm.ShowDialog();
         }
 
         private void llblShowNewLicenseInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmLocalDirverLicenseInfo frm = new frmLocalDirverLicenseInfo(_NewLicense.LicenseID);
+            frmLocalDirverLicenseInfo frm = new frmLocalDirverLicenseInfo(NewLicense.LicenseID);
             frm.ShowDialog();
         }
     }
