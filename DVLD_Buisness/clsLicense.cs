@@ -187,12 +187,12 @@ namespace DVLD_BusinessLogic
             return NewLicense;
 
         }
-        public clsLicense ReplacementLicense(clsApplication.enApplicationType applicationType,int userID)
+        public clsLicense ReplacementLicense(int applicationTypeID,enIssueReason issueReason,int userID)
         {
             clsApplication Application = new clsApplication();
 
             Application.ApplicantPersonID = ApplicationInfo.ApplicantPersonID;
-            Application.ApplicationTypeID = (int)applicationType;
+            Application.ApplicationTypeID = applicationTypeID;
             Application.ApplicationDate = DateTime.Now;
             Application.ApplicationStatus = clsApplication.enApplicationStatus.Completed;
             Application.LastStatusDate = DateTime.Now;
@@ -210,11 +210,11 @@ namespace DVLD_BusinessLogic
             NewLicense.DriverID = DriverID;
             NewLicense.LicenseClassID = LicenseClassID;
             NewLicense.IssueDate = DateTime.Now;
-            NewLicense.ExpirationDate = DateTime.Now.AddYears(LicenseClassInfo.DefaultValidityLength);
+            NewLicense.ExpirationDate = this.ExpirationDate;
             NewLicense.Notes = Notes;
             NewLicense.PaidFees = LicenseClassInfo.ClassFees;
             NewLicense.IsActive = true;
-            NewLicense.IssueReason = (applicationType == clsApplication.enApplicationType.ReplacementForDamagedDrivingLicense)?clsLicense.enIssueReason.ReplacementForDamaged:clsLicense.enIssueReason.ReplacementForLost;
+            NewLicense.IssueReason = issueReason;
             NewLicense.CreatedByUserID = userID;
 
             if(!NewLicense.Save())

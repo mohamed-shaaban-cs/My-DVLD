@@ -11,19 +11,19 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static DVLD_BusinessLogic.clsApplication;
 
 namespace DVLD.Applications.ReplacementForDamagedOrLostLicense
 {
     public partial class frmReplacementForDamagedOrLostLicense : Form
     {
-         clsLicense NewLicense;
-        int OldLicenseID = -1;
-
-
-        clsApplication.enApplicationType ApplicationType;
+         int NewLicenseID = -1;
+        Decimal DamagedLicenseFees = clsApplicationType.Find((int) clsApplication.enApplicationType.ReplacementForDamagedDrivingLicense).ApplicationFees;
+        Decimal LostLicenseFees = clsApplicationType.Find((int)clsApplication.enApplicationType.ReplacementForALostDrivingLicense).ApplicationFees;
         public frmReplacementForDamagedOrLostLicense()
         {
             InitializeComponent();
+
         }
 
         private void frmReplacementForDamagedOrLostLicense_Load(object sender, EventArgs e)
@@ -33,27 +33,45 @@ namespace DVLD.Applications.ReplacementForDamagedOrLostLicense
             lblCreatedByUserName.Text = clsGlobal.CurrentUser.UserName;
         }
 
+        int _GetApplicationTypeID()
+        {
+            if(rbDamagedLicense.Enabled)
+                return (int)clsApplication.enApplicationType.ReplacementForDamagedDrivingLicense; 
+            else
+                return (int)clsApplication.enApplicationType.ReplacementForALostDrivingLicense;
+        }
+        clsLicense.enIssueReason _GetIssueReason()
+        {
+            if (rbDamagedLicense.Enabled)
+                return clsLicense.enIssueReason.ReplacementForDamaged;
+            else
+                return clsLicense.enIssueReason.ReplacementForLost;
+        }
         private void rbDamagedLicense_CheckedChanged(object sender, EventArgs e)
         {
             if (rbDamagedLicense.Checked)
             {
-                ApplicationType = clsApplication.enApplicationType.ReplacementForDamagedDrivingLicense;
-                lblApplicationFees.Text = clsApplicationType.Find((int)ApplicationType).ApplicationFees.ToString();
+                lblTitle.Text = "Replacement For Damaged License";
+                this.Text = lblTitle.Text;
+
+                lblApplicationFees.Text = DamagedLicenseFees.ToString();
             }
         }
 
         private void rblostLicense_CheckedChanged(object sender, EventArgs e)
         {
             if (rblostLicense.Checked)
-            { 
-                ApplicationType = clsApplication.enApplicationType.ReplacementForALostDrivingLicense;
-                lblApplicationFees.Text = clsApplicationType.Find((int)ApplicationType).ApplicationFees.ToString();
+            {
+                lblTitle.Text = "Replacement For Lost License";
+                this.Text = lblTitle.Text;
+
+                lblApplicationFees.Text = LostLicenseFees.ToString();
             }
         }
 
         private void ctrlLocalDriverLicenseInfoWithFilter1_OnLicenseSelected(int obj)
         {
-            OldLicenseID = obj;
+            int OldLicenseID = obj;
 
             lblOldLicenseID.Text = OldLicenseID.ToString();
 
@@ -66,18 +84,21 @@ namespace DVLD.Applications.ReplacementForDamagedOrLostLicense
             {
                 MessageBox.Show($"Selected License is expired in: {ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.ExpirationDate.ToString("yyyy/MM/dd")}",
                                  "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                btnIssueReplacement.Enabled = false;
                 return;
             }
 
             if (!ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.IsActive)
             {
                 MessageBox.Show($"this License Is Not Active ", "Not Active", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                btnIssueReplacement.Enabled = false;
                 return;
             }
 
             if (ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.IsDetained)
             {
                 MessageBox.Show($"this License Is Detained ", "Detained", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                btnIssueReplacement.Enabled = false;
                 return;
             }
             btnIssueReplacement.Enabled = true;
@@ -88,13 +109,15 @@ namespace DVLD.Applications.ReplacementForDamagedOrLostLicense
             if (DialogResult.No == MessageBox.Show("are you sure you want to Renew License ?", "Renew Licenes", MessageBoxButtons.YesNo, MessageBoxIcon.Question))
                 return;
 
-            NewLicense = clsLicense.Find(OldLicenseID).ReplacementLicense(ApplicationType, clsGlobal.CurrentUser.UserID);
+            clsLicense NewLicense = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.ReplacementLicense(_GetApplicationTypeID(),_GetIssueReason(), clsGlobal.CurrentUser.UserID);
 
             if (NewLicense == null)
             {
                 MessageBox.Show("Failed To Replace License.", "Replacement Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
+
+            NewLicenseID = NewLicense.LicenseID;
 
             lblReplacedLicenseID.Text = NewLicense.LicenseID.ToString();
             lblR_L_ApplicationID.Text = NewLicense.ApplicationID.ToString();
@@ -118,7 +141,7 @@ namespace DVLD.Applications.ReplacementForDamagedOrLostLicense
 
         private void llblShowNewLicenseInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmLocalDirverLicenseInfo frm = new frmLocalDirverLicenseInfo(NewLicense.LicenseID);
+            frmLocalDirverLicenseInfo frm = new frmLocalDirverLicenseInfo(NewLicenseID);
             frm.ShowDialog();
         }
 

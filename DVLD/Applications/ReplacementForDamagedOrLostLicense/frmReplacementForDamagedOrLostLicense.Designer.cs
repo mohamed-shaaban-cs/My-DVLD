@@ -50,7 +50,7 @@
             this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.llblShowNewLicenseInfo = new System.Windows.Forms.LinkLabel();
-            this.label1 = new System.Windows.Forms.Label();
+            this.lblTitle = new System.Windows.Forms.Label();
             this.lbllShowLicensesHistory = new System.Windows.Forms.LinkLabel();
             this.ctrlLocalDriverLicenseInfoWithFilter1 = new DVLD.Licenses.Local_License.Controls.ctrlLocalDriverLicenseInfoWithFilter();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
@@ -344,16 +344,16 @@
             this.llblShowNewLicenseInfo.Text = "Show New License Info";
             this.llblShowNewLicenseInfo.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.llblShowNewLicenseInfo_LinkClicked);
             // 
-            // label1
+            // lblTitle
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft YaHei UI", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(282, 6);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(426, 41);
-            this.label1.TabIndex = 99;
-            this.label1.Text = "Renew License Application";
+            this.lblTitle.AutoSize = true;
+            this.lblTitle.Font = new System.Drawing.Font("Microsoft YaHei UI", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitle.ForeColor = System.Drawing.Color.White;
+            this.lblTitle.Location = new System.Drawing.Point(237, 9);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(554, 41);
+            this.lblTitle.TabIndex = 99;
+            this.lblTitle.Text = "Replacement For Damaged License";
             // 
             // lbllShowLicensesHistory
             // 
@@ -372,7 +372,7 @@
             // 
             this.ctrlLocalDriverLicenseInfoWithFilter1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(16)))), ((int)(((byte)(24)))), ((int)(((byte)(40)))));
             this.ctrlLocalDriverLicenseInfoWithFilter1.FilterEnabled = true;
-            this.ctrlLocalDriverLicenseInfoWithFilter1.Location = new System.Drawing.Point(12, 60);
+            this.ctrlLocalDriverLicenseInfoWithFilter1.Location = new System.Drawing.Point(12, 65);
             this.ctrlLocalDriverLicenseInfoWithFilter1.Name = "ctrlLocalDriverLicenseInfoWithFilter1";
             this.ctrlLocalDriverLicenseInfoWithFilter1.Size = new System.Drawing.Size(984, 522);
             this.ctrlLocalDriverLicenseInfoWithFilter1.TabIndex = 98;
@@ -386,7 +386,7 @@
             this.gbReplacementFor.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.gbReplacementFor.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.gbReplacementFor.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.gbReplacementFor.Location = new System.Drawing.Point(700, 55);
+            this.gbReplacementFor.Location = new System.Drawing.Point(700, 60);
             this.gbReplacementFor.Name = "gbReplacementFor";
             this.gbReplacementFor.Size = new System.Drawing.Size(296, 94);
             this.gbReplacementFor.TabIndex = 105;
@@ -426,7 +426,7 @@
             this.Controls.Add(this.crtlClose);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.llblShowNewLicenseInfo);
-            this.Controls.Add(this.label1);
+            this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.lbllShowLicensesHistory);
             this.Controls.Add(this.ctrlLocalDriverLicenseInfoWithFilter1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.SizableToolWindow;
@@ -473,7 +473,7 @@
         private System.Windows.Forms.PictureBox pictureBox5;
         private System.Windows.Forms.PictureBox pictureBox6;
         private System.Windows.Forms.LinkLabel llblShowNewLicenseInfo;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.LinkLabel lbllShowLicensesHistory;
         private Licenses.Local_License.Controls.ctrlLocalDriverLicenseInfoWithFilter ctrlLocalDriverLicenseInfoWithFilter1;
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
