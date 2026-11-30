@@ -114,6 +114,12 @@
     <Compile Include="Applications\RenewLicenseApplication\frmRenewLocalLicenseApplication.Designer.cs">
       <DependentUpon>frmRenewLocalLicenseApplication.cs</DependentUpon>
     </Compile>
+    <Compile Include="Applications\ReplacementForDamagedOrLostLicense\frmReplacementForDamagedOrLostLicense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Applications\ReplacementForDamagedOrLostLicense\frmReplacementForDamagedOrLostLicense.Designer.cs">
+      <DependentUpon>frmReplacementForDamagedOrLostLicense.cs</DependentUpon>
+    </Compile>
     <Compile Include="Drivers\frmListDrivers.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -329,6 +335,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Applications\RenewLicenseApplication\frmRenewLocalLicenseApplication.resx">
       <DependentUpon>frmRenewLocalLicenseApplication.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Applications\ReplacementForDamagedOrLostLicense\frmReplacementForDamagedOrLostLicense.resx">
+      <DependentUpon>frmReplacementForDamagedOrLostLicense.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Drivers\frmListDrivers.resx">
       <DependentUpon>frmListDrivers.cs</DependentUpon>

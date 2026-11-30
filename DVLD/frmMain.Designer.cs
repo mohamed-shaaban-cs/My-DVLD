@@ -228,6 +228,7 @@
             this.replacementForLostOrDamaggedLicenseToolStripMenuItem.Name = "replacementForLostOrDamaggedLicenseToolStripMenuItem";
             this.replacementForLostOrDamaggedLicenseToolStripMenuItem.Size = new System.Drawing.Size(427, 38);
             this.replacementForLostOrDamaggedLicenseToolStripMenuItem.Text = "Replacement for Lost or Damagged License";
+            this.replacementForLostOrDamaggedLicenseToolStripMenuItem.Click += new System.EventHandler(this.replacementForLostOrDamaggedLicenseToolStripMenuItem_Click);
             // 
             // toolStripSeparator3
             // 

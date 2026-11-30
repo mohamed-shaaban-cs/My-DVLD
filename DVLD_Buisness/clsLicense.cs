@@ -187,6 +187,44 @@ namespace DVLD_BusinessLogic
             return NewLicense;
 
         }
+        public clsLicense ReplacementLicense(clsApplication.enApplicationType applicationType,int userID)
+        {
+            clsApplication Application = new clsApplication();
+
+            Application.ApplicantPersonID = ApplicationInfo.ApplicantPersonID;
+            Application.ApplicationTypeID = (int)applicationType;
+            Application.ApplicationDate = DateTime.Now;
+            Application.ApplicationStatus = clsApplication.enApplicationStatus.Completed;
+            Application.LastStatusDate = DateTime.Now;
+            Application.PaidFees = Application.ApplicationTypeInfo.ApplicationFees;
+            Application.CreatedByUserID = userID;
+            
+            if (!Application.Save())
+            { 
+                return null;
+            }
+
+            clsLicense NewLicense = new clsLicense();
+
+            NewLicense.ApplicationID = Application.ApplicationID;
+            NewLicense.DriverID = DriverID;
+            NewLicense.LicenseClassID = LicenseClassID;
+            NewLicense.IssueDate = DateTime.Now;
+            NewLicense.ExpirationDate = DateTime.Now.AddYears(LicenseClassInfo.DefaultValidityLength);
+            NewLicense.Notes = Notes;
+            NewLicense.PaidFees = LicenseClassInfo.ClassFees;
+            NewLicense.IsActive = true;
+            NewLicense.IssueReason = (applicationType == clsApplication.enApplicationType.ReplacementForDamagedDrivingLicense)?clsLicense.enIssueReason.ReplacementForDamaged:clsLicense.enIssueReason.ReplacementForLost;
+            NewLicense.CreatedByUserID = userID;
+
+            if(!NewLicense.Save())
+            return null;
+
+            DeactivateCurrentLicense();
+
+            return NewLicense;
+
+        }
         public static int GetActiveLicenseID(int PersonID, int LicenseClass)
         {
             return clsLicenseData.GetActiveLicenseIDByPersonID(PersonID, LicenseClass);

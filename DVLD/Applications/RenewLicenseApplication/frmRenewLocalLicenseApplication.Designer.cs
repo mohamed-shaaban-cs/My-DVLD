@@ -52,7 +52,7 @@
             this.lblApplicationFees = new System.Windows.Forms.Label();
             this.lblIssueDate = new System.Windows.Forms.Label();
             this.lblApplciationDate = new System.Windows.Forms.Label();
-            this.lblR_L_ApplicationID = new System.Windows.Forms.Label();
+            this.lblL_R_ApplicationID = new System.Windows.Forms.Label();
             this.pictureBox8 = new System.Windows.Forms.PictureBox();
             this.pictureBox9 = new System.Windows.Forms.PictureBox();
             this.pictureBox10 = new System.Windows.Forms.PictureBox();
@@ -151,7 +151,7 @@
             this.groupBox1.Controls.Add(this.lblApplicationFees);
             this.groupBox1.Controls.Add(this.lblIssueDate);
             this.groupBox1.Controls.Add(this.lblApplciationDate);
-            this.groupBox1.Controls.Add(this.lblR_L_ApplicationID);
+            this.groupBox1.Controls.Add(this.lblL_R_ApplicationID);
             this.groupBox1.Controls.Add(this.pictureBox8);
             this.groupBox1.Controls.Add(this.pictureBox9);
             this.groupBox1.Controls.Add(this.pictureBox10);
@@ -385,17 +385,17 @@
             this.lblApplciationDate.TabIndex = 67;
             this.lblApplciationDate.Text = "[????]";
             // 
-            // lblR_L_ApplicationID
+            // lblL_R_ApplicationID
             // 
-            this.lblR_L_ApplicationID.AutoSize = true;
-            this.lblR_L_ApplicationID.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.lblR_L_ApplicationID.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblR_L_ApplicationID.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(248)))), ((int)(((byte)(253)))));
-            this.lblR_L_ApplicationID.Location = new System.Drawing.Point(252, 36);
-            this.lblR_L_ApplicationID.Name = "lblR_L_ApplicationID";
-            this.lblR_L_ApplicationID.Size = new System.Drawing.Size(53, 20);
-            this.lblR_L_ApplicationID.TabIndex = 66;
-            this.lblR_L_ApplicationID.Text = "[????]";
+            this.lblL_R_ApplicationID.AutoSize = true;
+            this.lblL_R_ApplicationID.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblL_R_ApplicationID.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblL_R_ApplicationID.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(248)))), ((int)(((byte)(253)))));
+            this.lblL_R_ApplicationID.Location = new System.Drawing.Point(252, 36);
+            this.lblL_R_ApplicationID.Name = "lblL_R_ApplicationID";
+            this.lblL_R_ApplicationID.Size = new System.Drawing.Size(53, 20);
+            this.lblL_R_ApplicationID.TabIndex = 66;
+            this.lblL_R_ApplicationID.Text = "[????]";
             // 
             // pictureBox8
             // 
@@ -489,9 +489,9 @@
             this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(248)))), ((int)(((byte)(253)))));
             this.label7.Location = new System.Drawing.Point(28, 36);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(155, 20);
+            this.label7.Size = new System.Drawing.Size(160, 20);
             this.label7.TabIndex = 46;
-            this.label7.Text = "R.LApplication ID:";
+            this.label7.Text = "L.R.Application ID:";
             // 
             // label2
             // 
@@ -623,7 +623,7 @@
         private System.Windows.Forms.Label lblApplicationFees;
         private System.Windows.Forms.Label lblIssueDate;
         private System.Windows.Forms.Label lblApplciationDate;
-        private System.Windows.Forms.Label lblR_L_ApplicationID;
+        private System.Windows.Forms.Label lblL_R_ApplicationID;
         private System.Windows.Forms.PictureBox pictureBox8;
         private System.Windows.Forms.PictureBox pictureBox9;
         private System.Windows.Forms.PictureBox pictureBox10;

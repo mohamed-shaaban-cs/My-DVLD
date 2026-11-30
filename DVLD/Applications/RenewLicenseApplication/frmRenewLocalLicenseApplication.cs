@@ -90,10 +90,10 @@ namespace DVLD.Applications.RenewLicenseApplication
                 return;
             }
 
-            lblR_L_ApplicationID.Text = NewLicense.ApplicationID.ToString();
+            lblL_R_ApplicationID.Text = NewLicense.ApplicationID.ToString();
             lblRenewLicenseID.Text = NewLicense.LicenseID.ToString();
 
-            MessageBox.Show($"International License Issued Successfully with ID {NewLicense.ApplicationID}.", "Issue Failed", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show($"License Renewed Successfully with ID {NewLicense.ApplicationID}.", "Issue Failed", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             ctrlLocalDriverLicenseInfoWithFilter1.FilterEnabled = false;
 
@@ -108,7 +108,7 @@ namespace DVLD.Applications.RenewLicenseApplication
 
         private void lbllShowLicensesHistory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmLicenseDriverHistory frm = new frmLicenseDriverHistory(NewLicense.DriverInfo.PersonID);
+            frmLicenseDriverHistory frm = new frmLicenseDriverHistory(ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.DriverInfo.PersonID);
             frm.ShowDialog();
         }
 
