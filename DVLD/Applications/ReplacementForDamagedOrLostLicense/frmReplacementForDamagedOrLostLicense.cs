@@ -122,7 +122,7 @@ namespace DVLD.Applications.ReplacementForDamagedOrLostLicense
             lblReplacedLicenseID.Text = NewLicense.LicenseID.ToString();
             lblR_L_ApplicationID.Text = NewLicense.ApplicationID.ToString();
 
-            MessageBox.Show($"License Replaced Successfully with ID {NewLicense.ApplicationID}.", "Issue Failed", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show($"License Replaced Successfully with ID {NewLicenseID}.", "Replaced Successfully", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             ctrlLocalDriverLicenseInfoWithFilter1.FilterEnabled = false;
 

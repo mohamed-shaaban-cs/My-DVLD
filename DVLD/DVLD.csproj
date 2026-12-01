@@ -120,6 +120,12 @@
     <Compile Include="Applications\ReplacementForDamagedOrLostLicense\frmReplacementForDamagedOrLostLicense.Designer.cs">
       <DependentUpon>frmReplacementForDamagedOrLostLicense.cs</DependentUpon>
     </Compile>
+    <Compile Include="DetainedLicenses\frmDetainLicense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DetainedLicenses\frmDetainLicense.Designer.cs">
+      <DependentUpon>frmDetainLicense.cs</DependentUpon>
+    </Compile>
     <Compile Include="Drivers\frmListDrivers.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -338,6 +344,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Applications\ReplacementForDamagedOrLostLicense\frmReplacementForDamagedOrLostLicense.resx">
       <DependentUpon>frmReplacementForDamagedOrLostLicense.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DetainedLicenses\frmDetainLicense.resx">
+      <DependentUpon>frmDetainLicense.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Drivers\frmListDrivers.resx">
       <DependentUpon>frmListDrivers.cs</DependentUpon>
@@ -759,6 +768,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\Renew Driving License 321.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Applications\ReleaseDetainedLicenseApplication\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
