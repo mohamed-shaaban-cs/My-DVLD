@@ -1,6 +1,7 @@
 ﻿using DVLD.Applications.Applicatino_Types;
 using DVLD.Applications.InternationalDrivingLicenseApplication;
 using DVLD.Applications.LocalDrivingLicenseApplication;
+using DVLD.Applications.ReleaseDetainedLicenseApplication;
 using DVLD.Applications.RenewLicenseApplication;
 using DVLD.Applications.ReplacementForDamagedOrLostLicense;
 using DVLD.Applications.Test_Types;
@@ -170,6 +171,12 @@ namespace DVLD
         private void detainLicenseToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmDetainLicense frm = new frmDetainLicense();
+            frm.ShowDialog();
+        }
+
+        private void releaseDetainedLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmReleaseDetainedLicenseApplication frm = new frmReleaseDetainedLicenseApplication();
             frm.ShowDialog();
         }
     }

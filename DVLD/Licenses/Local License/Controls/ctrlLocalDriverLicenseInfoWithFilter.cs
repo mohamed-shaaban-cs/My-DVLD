@@ -46,28 +46,34 @@ namespace DVLD.Licenses.Local_License.Controls
         {
             InitializeComponent();
         }
+        void _loadData()
+        {
+            ctrlLocalDriverLicenseInfo1.LoadInfo(int.Parse(txtSearch.Text));
+            int _LocalLicenseID = ctrlLocalDriverLicenseInfo1.LicenseID;
+
+            if (OnLicenseSelected != null && FilterEnabled)
+                OnLicenseSelected(_LocalLicenseID);
+        }
 
         public void LoadLicenseInfo(int LicenseID)
         {
             txtSearch.Text = LicenseID.ToString();
-            btnFind.PerformClick();
+            _loadData();
+
         }
+
 
         private void btnFind_Click(object sender, EventArgs e)
         {
-            if(!this.ValidateChildren())
+            if (!this.ValidateChildren())
             {
                 MessageBox.Show("some Fileds are not valide!", "Filds Not Valide", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 txtSearch.Focus();
                 return;
             }
-
-            ctrlLocalDriverLicenseInfo1.LoadInfo(int.Parse(txtSearch.Text));
-            int _LocalLicenseID = ctrlLocalDriverLicenseInfo1.LicenseID;
-
-            if(OnLicenseSelected != null && FilterEnabled)
-            OnLicenseSelected(_LocalLicenseID);
+            _loadData();
         }
+            
 
         private void txtSearchValue_KeyPress(object sender, KeyPressEventArgs e)
         {

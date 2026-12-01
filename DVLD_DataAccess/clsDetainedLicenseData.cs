@@ -50,7 +50,7 @@ namespace DVLD_DataAccess
         {
             bool isFound = false;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-            string query = "SELECT * FROM DetainedLicenses WHERE LicenseID = @LicenseID";
+            string query = "SELECT * FROM DetainedLicenses WHERE LicenseID = @LicenseID And ReleasedApplicationID is null";
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@LicenseID", LicenseID);
 
@@ -62,7 +62,7 @@ namespace DVLD_DataAccess
                 {
                     isFound = true;
 
-                    LicenseID = Reader["DetainedLicenseID"] != DBNull.Value ? (int)Reader["DetainedLicenseID"] : -1;
+                    DetainedID = Reader["DetainedLicenseID"] != DBNull.Value ? (int)Reader["DetainedLicenseID"] : -1;
                     DetainDate = Reader["DetainDate"] != DBNull.Value ? (DateTime)Reader["DetainDate"] : DateTime.Now;
                     FineFees = Reader["FineFees"] != DBNull.Value ? (decimal)Reader["FineFees"] : 0.0m;
                     CreatedByUserID = Reader["CreatedByUserID"] != DBNull.Value ? (int)Reader["CreatedByUserID"] : -1;

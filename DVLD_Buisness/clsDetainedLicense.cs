@@ -106,6 +106,35 @@ namespace DVLD_BusinessLogic
             else
                 return null;
         }
+        public bool ReleaseLicense(int personID,int userID)
+        {
+            clsApplication Application = new clsApplication();
+
+            Application.ApplicantPersonID = personID;
+            Application.ApplicationTypeID = (int)clsApplication.enApplicationType.ReleaseDetainedDrivingLicsense;
+            Application.ApplicationDate = DateTime.Now;
+            Application.ApplicationStatus = clsApplication.enApplicationStatus.Completed;
+            Application.LastStatusDate = DateTime.Now;
+            Application.PaidFees = Application.ApplicationTypeInfo.ApplicationFees;
+            Application.CreatedByUserID = userID;
+
+            if (!Application.Save())
+            {
+                return false;
+            }
+
+            IsReleased = true;
+            ReleaseDate = DateTime.Now;
+            ReleasedByUserID = userID;
+            ReleaseApplicationID = Application.ApplicationID;
+
+            if(!this.Save())
+            {
+                return false;
+            }
+
+            return true;
+        }
 
         public bool Save()
         {
