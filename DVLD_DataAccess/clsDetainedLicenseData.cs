@@ -218,7 +218,8 @@ namespace DVLD_DataAccess
         {
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-            string query = "SELECT * FROM DetainedLicenses";
+            string query = @"SELECT * FROM DetainedLicenseView
+                             ORDER BY IsReleased , DetainDate DESC";
             SqlCommand command = new SqlCommand(query, connection);
 
             try

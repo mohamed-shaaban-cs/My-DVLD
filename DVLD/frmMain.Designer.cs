@@ -311,6 +311,7 @@
             this.manageDetainedLicenToolStripMenuItem.Name = "manageDetainedLicenToolStripMenuItem";
             this.manageDetainedLicenToolStripMenuItem.Size = new System.Drawing.Size(300, 38);
             this.manageDetainedLicenToolStripMenuItem.Text = "Manage Detained Licenses";
+            this.manageDetainedLicenToolStripMenuItem.Click += new System.EventHandler(this.manageDetainedLicenToolStripMenuItem_Click);
             // 
             // detainLicenseToolStripMenuItem
             // 

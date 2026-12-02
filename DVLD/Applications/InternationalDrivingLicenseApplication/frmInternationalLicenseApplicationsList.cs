@@ -25,15 +25,10 @@ namespace DVLD.Applications.InternationalDrivingLicenseApplication
             cbFilters.SelectedIndex = 0;
         }
         
-        void _RefreashList()
-        {
-            _dtInternationalLicenseApplications = clsInternationalLicense.GetAllInternationalLicenses();
-            dgvList.DataSource = _dtInternationalLicenseApplications;
-            lblRecordsCount.Text = dgvList.Rows.Count.ToString();
-        }
+
         private void frmInternationalLicenseApplicationsList_Load(object sender, EventArgs e)
         {
-            //InternationalLicensesID,ApplicationID,DriverID,IssuedUsingLocalLicenseID,IssueDate,ExpirationDate,IsActive
+            
             _dtInternationalLicenseApplications = clsInternationalLicense.GetAllInternationalLicenses();
             dgvList.DataSource = _dtInternationalLicenseApplications;
             lblRecordsCount.Text = dgvList.Rows.Count.ToString();
@@ -41,8 +36,6 @@ namespace DVLD.Applications.InternationalDrivingLicenseApplication
             DataGridViewInterfacescs.DataGridViewModernStayle(dgvList);
             if(dgvList.Rows.Count > 0)
             {
-                if (dgvList.Rows.Count > 0)
-                {
                     dgvList.Columns["InternationalLicensesID"].HeaderText = "Int.License ID";
                     dgvList.Columns["ApplicationID"].HeaderText = "Application ID";
                     dgvList.Columns["DriverID"].HeaderText = "Driver ID";
@@ -50,7 +43,6 @@ namespace DVLD.Applications.InternationalDrivingLicenseApplication
                     dgvList.Columns["IssueDate"].HeaderText = "Issue Date";
                     dgvList.Columns["ExpirationDate"].HeaderText = "Expiration Date";
                     dgvList.Columns["IsActive"].HeaderText = "Is Active";
-                }
             }
 
 
@@ -69,9 +61,11 @@ namespace DVLD.Applications.InternationalDrivingLicenseApplication
 
         private void cbFilters_SelectedIndexChanged(object sender, EventArgs e)
         {
+            // Show or hide the search box and IsActive combo box based on the selected filter
             tbSeach.Visible = (cbFilters.SelectedItem.ToString() != "None" && cbFilters.SelectedItem.ToString() != "Is Active");
             cbIsActive.Visible = (cbFilters.SelectedItem.ToString() == "Is Active");
 
+            // Reset the search box and IsActive combo box when the filter changes
             cbIsActive.SelectedIndex = 0;
             tbSeach.Text = "";
 

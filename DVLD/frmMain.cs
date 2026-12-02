@@ -179,5 +179,11 @@ namespace DVLD
             frmReleaseDetainedLicenseApplication frm = new frmReleaseDetainedLicenseApplication();
             frm.ShowDialog();
         }
+
+        private void manageDetainedLicenToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmListDetainedLicense frm = new frmListDetainedLicense();
+            frm.ShowDialog();
+        }
     }
 }

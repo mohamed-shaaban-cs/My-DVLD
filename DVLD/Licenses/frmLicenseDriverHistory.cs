@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DVLD_BusinessLogic;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -19,6 +20,12 @@ namespace DVLD.Licenses
             InitializeComponent();
             _PersonID = personID;
         }
+        public frmLicenseDriverHistory(string NationalNo )
+        {
+            InitializeComponent();
+            _PersonID = clsPerson.Find(NationalNo).PersonID;
+        }
+        
         public frmLicenseDriverHistory()
         {
             InitializeComponent();
