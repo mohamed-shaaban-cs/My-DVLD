@@ -55,6 +55,17 @@ namespace DVLD_BusinessLogic
         public enIssueReason IssueReason { get; set; }
         public int CreatedByUserID { get; set; }
 
+        clsDetainedLicense _DetainedInfo;
+        public clsDetainedLicense DetainedInfo
+        {
+            get
+            {
+                if (_DetainedInfo == null && this.LicenseID != -1)
+                    _DetainedInfo = clsDetainedLicense.FindByLicenseID(this.LicenseID);
+                return _DetainedInfo;
+            }
+        }
+
         public bool IsDetained { get { return IsLicesneDetained(); } }
 
         // Default Constructor للمستخدم الجديد
@@ -299,6 +310,45 @@ namespace DVLD_BusinessLogic
         {
             
             return clsLicenseData.DeleteLicense(LicenseID);
+        }
+
+        public int Detain(decimal fineFees, int createdByUserID)
+        {
+            clsDetainedLicense detainedLicense = new clsDetainedLicense
+            {
+                LicenseID = this.LicenseID,
+                DetainDate = DateTime.Now,
+                FineFees = fineFees,
+                CreatedByUserID = createdByUserID,
+                IsReleased = false,
+            };
+            if(detainedLicense.Save())
+            {
+                return detainedLicense.DetainID;
+            }
+            else
+            {
+                return -1;
+            }
+        }
+        public bool ReleaseDetainedLicense(int userID)
+        {
+            clsApplication Application = new clsApplication();
+
+            Application.ApplicantPersonID = this.DriverInfo.PersonID;
+            Application.ApplicationTypeID = (int)clsApplication.enApplicationType.ReleaseDetainedDrivingLicsense;
+            Application.ApplicationDate = DateTime.Now;
+            Application.ApplicationStatus = clsApplication.enApplicationStatus.Completed;
+            Application.LastStatusDate = DateTime.Now;
+            Application.PaidFees = Application.ApplicationTypeInfo.ApplicationFees;
+            Application.CreatedByUserID = userID;
+
+            if (!Application.Save())
+            {
+                return false;
+            }
+
+            return this.DetainedInfo.ReleaseLicense(ApplicationID, userID);
         }
 
         bool IsLicesneDetained()

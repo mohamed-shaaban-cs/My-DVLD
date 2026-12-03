@@ -16,9 +16,9 @@ namespace DVLD_BusinessLogic
         public decimal FineFees { get; set; }
         public int CreatedByUserID { get; set; }
         public bool IsReleased { get; set; }
-        public DateTime? ReleaseDate { get; set; }
-        public int? ReleasedByUserID { get; set; }
-        public int? ReleaseApplicationID { get; set; }
+        public DateTime ReleaseDate { get; set; }
+        public int ReleasedByUserID { get; set; }
+        public int ReleaseApplicationID { get; set; }
 
 
         // Default Constructor للمستخدم الجديد
@@ -30,15 +30,21 @@ namespace DVLD_BusinessLogic
             this.FineFees = 0.0m;
             this.CreatedByUserID = -1;
             this.IsReleased = false;
-            this.ReleaseDate = null;
-            this.ReleasedByUserID = null;
-            this.ReleaseApplicationID = null;
 
             Mode = enMode.AddNew;
         }
-
+        private clsDetainedLicense(int DetainID, int LicenseID, DateTime DetainDate, decimal FineFees, int CreatedByUserID, bool IsReleased)
+        {
+            this.DetainID = DetainID;
+            this.LicenseID = LicenseID;
+            this.DetainDate = DetainDate;
+            this.FineFees = FineFees;
+            this.CreatedByUserID = CreatedByUserID;
+            this.IsReleased = IsReleased;
+            Mode = enMode.Update;
+        }
         // Parameterized Constructor لتحميل بيانات موجودة
-        private clsDetainedLicense(int DetainID, int LicenseID, DateTime DetainDate, decimal FineFees, int CreatedByUserID, bool IsReleased, DateTime? ReleaseDate, int? ReleasedByUserID, int? ReleaseApplicationID)
+        private clsDetainedLicense(int DetainID, int LicenseID, DateTime DetainDate, decimal FineFees, int CreatedByUserID, bool IsReleased, DateTime ReleaseDate, int ReleasedByUserID, int ReleaseApplicationID)
         {
             this.DetainID = DetainID;
             this.LicenseID = LicenseID;
@@ -56,14 +62,19 @@ namespace DVLD_BusinessLogic
         private bool _AddNewDetainedLicense()
         {
             // التعديل هنا: استخدام cls{ClassName}Data
-            this.DetainID = clsDetainedLicenseData.AddNewDetainedLicense(this.LicenseID, this.DetainDate, this.FineFees, this.CreatedByUserID, this.IsReleased, this.ReleaseDate, this.ReleasedByUserID, this.ReleaseApplicationID);
+            this.DetainID = clsDetainedLicenseData.AddNewDetainedLicense(this.LicenseID, this.DetainDate, this.FineFees, this.CreatedByUserID, this.IsReleased);
             return (this.DetainID != -1);
         }
 
         private bool _UpdateDetainedLicense()
         {
             // التعديل هنا
-            return clsDetainedLicenseData.UpdateDetainedLicense(this.DetainID, this.LicenseID, this.DetainDate, this.FineFees, this.CreatedByUserID, this.IsReleased, this.ReleaseDate, this.ReleasedByUserID, this.ReleaseApplicationID);
+            return clsDetainedLicenseData.UpdateDetainedLicense(this.DetainID, this.LicenseID, this.DetainDate, this.FineFees, this.CreatedByUserID, this.IsReleased);
+        }
+        private bool ReleaseDetainedLicense()
+        {
+            // التعديل هنا
+            return clsDetainedLicenseData.ReleaseDetainedLicense(this.DetainID, this.ReleaseDate, this.ReleasedByUserID, this.ReleaseApplicationID);
         }
 
         public static clsDetainedLicense Find(int DetainID)
@@ -74,15 +85,12 @@ namespace DVLD_BusinessLogic
             decimal FineFees = 0.0m;
             int CreatedByUserID = -1;
             bool IsReleased = false;
-            DateTime? ReleaseDate = null;
-            int? ReleasedByUserID = null;
-            int? ReleaseApplicationID = null;
 
             
-            bool IsFound = clsDetainedLicenseData.GetDetainedLicenseInfoByID( DetainID, ref LicenseID, ref DetainDate, ref FineFees, ref CreatedByUserID, ref IsReleased, ref ReleaseDate, ref ReleasedByUserID, ref ReleaseApplicationID);
+            bool IsFound = clsDetainedLicenseData.GetDetainedLicenseInfoByID( DetainID, ref LicenseID, ref DetainDate, ref FineFees, ref CreatedByUserID, ref IsReleased);
 
             if (IsFound)
-                return new clsDetainedLicense(DetainID, LicenseID, DetainDate, FineFees, CreatedByUserID, IsReleased, ReleaseDate, ReleasedByUserID, ReleaseApplicationID);
+                return new clsDetainedLicense(DetainID, LicenseID, DetainDate, FineFees, CreatedByUserID, IsReleased);
             else
                 return null;
         }
@@ -94,46 +102,23 @@ namespace DVLD_BusinessLogic
             decimal FineFees = 0.0m;
             int CreatedByUserID = -1;
             bool IsReleased = false;
-            DateTime? ReleaseDate = null;
-            int? ReleasedByUserID = null;
-            int? ReleaseApplicationID = null;
 
             
-            bool IsFound = clsDetainedLicenseData.GetDetainedLicenseInfoByLicenseID( LicenseID, ref DetainID, ref DetainDate, ref FineFees, ref CreatedByUserID, ref IsReleased, ref ReleaseDate, ref ReleasedByUserID, ref ReleaseApplicationID);
+            bool IsFound = clsDetainedLicenseData.GetDetainedLicenseInfoByLicenseID( LicenseID, ref DetainID, ref DetainDate, ref FineFees, ref CreatedByUserID, ref IsReleased);
 
             if (IsFound)
-                return new clsDetainedLicense(DetainID, LicenseID, DetainDate, FineFees, CreatedByUserID, IsReleased, ReleaseDate, ReleasedByUserID, ReleaseApplicationID);
+                return new clsDetainedLicense(DetainID, LicenseID, DetainDate, FineFees, CreatedByUserID, IsReleased);
             else
                 return null;
         }
-        public bool ReleaseLicense(int personID,int userID)
+        public bool ReleaseLicense(int ApplicationID,int userID)
         {
-            clsApplication Application = new clsApplication();
-
-            Application.ApplicantPersonID = personID;
-            Application.ApplicationTypeID = (int)clsApplication.enApplicationType.ReleaseDetainedDrivingLicsense;
-            Application.ApplicationDate = DateTime.Now;
-            Application.ApplicationStatus = clsApplication.enApplicationStatus.Completed;
-            Application.LastStatusDate = DateTime.Now;
-            Application.PaidFees = Application.ApplicationTypeInfo.ApplicationFees;
-            Application.CreatedByUserID = userID;
-
-            if (!Application.Save())
-            {
-                return false;
-            }
-
             IsReleased = true;
             ReleaseDate = DateTime.Now;
             ReleasedByUserID = userID;
-            ReleaseApplicationID = Application.ApplicationID;
+            ReleaseApplicationID = ApplicationID;
 
-            if(!this.Save())
-            {
-                return false;
-            }
-
-            return true;
+            return ReleaseDetainedLicense();
         }
 
         public bool Save()

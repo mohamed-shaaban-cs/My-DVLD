@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlTypes;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -16,6 +17,9 @@ namespace DVLD.DetainedLicenses
 {
     public partial class frmDetainLicense : Form
     {
+        int _SelectedLicenseID;
+        int _DetainID;
+
         public frmDetainLicense()
         {
             InitializeComponent();
@@ -50,13 +54,13 @@ namespace DVLD.DetainedLicenses
 
         private void ctrlLocalDriverLicenseInfoWithFilter1_OnLicenseSelected(int obj)
         {
-            int LicenseID = obj;
+            _SelectedLicenseID = obj;
 
-            lblLicense.Text = LicenseID.ToString();
+            lblLicense.Text = _SelectedLicenseID.ToString();
 
-            lbllShowLicensesHistory.Enabled = (LicenseID != -1);
+            lbllShowLicensesHistory.Enabled = (_SelectedLicenseID != -1);
 
-            if (LicenseID == -1)
+            if (_SelectedLicenseID == -1)
                 return;
 
             if (ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.IsDetained)
@@ -65,6 +69,7 @@ namespace DVLD.DetainedLicenses
                 btnDetain.Enabled = false;
                 return;
             }
+            tbFineFees.Focus();
             btnDetain.Enabled = true;
         }
 
@@ -78,27 +83,18 @@ namespace DVLD.DetainedLicenses
 
             if (DialogResult.No == MessageBox.Show("are you sure you want to Detain License ?", "Detain License", MessageBoxButtons.YesNo, MessageBoxIcon.Question))
                 return;
-            clsDetainedLicense detainedLicense = new clsDetainedLicense
-            {
-                LicenseID = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.LicenseID,
-                DetainDate = DateTime.Now,
-                FineFees = decimal.Parse(tbFineFees.Text),
-                CreatedByUserID = clsGlobal.CurrentUser.UserID, // Replace with actual user ID
-                IsReleased = false,
-                ReleaseDate = null,
-                ReleasedByUserID = null,
-                ReleaseApplicationID = null
-            };
 
-            if(!detainedLicense.Save())
+
+            _DetainID = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.Detain(decimal.Parse(tbFineFees.Text), clsGlobal.CurrentUser.UserID);
+
+            if(_DetainID == -1)
             {
                 MessageBox.Show("Failed to detain the license.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            lblDetainID.Text = detainedLicense.DetainID.ToString();
-
-            MessageBox.Show($"License Detained Successfully with ID {detainedLicense.DetainID}.", "Detain License", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            lblDetainID.Text = _DetainID.ToString();
+            MessageBox.Show($"License Detained Successfully with ID {_DetainID}.", "Detain License", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             tbFineFees.Enabled = false;
             ctrlLocalDriverLicenseInfoWithFilter1.FilterEnabled = false;
@@ -115,7 +111,7 @@ namespace DVLD.DetainedLicenses
 
         private void llblShowLicenseInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmLocalDirverLicenseInfo frm = new frmLocalDirverLicenseInfo(ctrlLocalDriverLicenseInfoWithFilter1.LocalLicenseID);
+            frmLocalDirverLicenseInfo frm = new frmLocalDirverLicenseInfo(_SelectedLicenseID);
             frm.ShowDialog();
         }
 

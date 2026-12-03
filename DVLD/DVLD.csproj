@@ -126,16 +126,16 @@
     <Compile Include="Applications\ReplacementForDamagedOrLostLicense\frmReplacementForDamagedOrLostLicense.Designer.cs">
       <DependentUpon>frmReplacementForDamagedOrLostLicense.cs</DependentUpon>
     </Compile>
-    <Compile Include="DetainedLicenses\frmDetainLicense.cs">
+    <Compile Include="Licenses\DetainedLicenses\frmDetainLicense.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="DetainedLicenses\frmDetainLicense.Designer.cs">
+    <Compile Include="Licenses\DetainedLicenses\frmDetainLicense.Designer.cs">
       <DependentUpon>frmDetainLicense.cs</DependentUpon>
     </Compile>
-    <Compile Include="DetainedLicenses\frmListDetainedLicense.cs">
+    <Compile Include="Applications\ReleaseDetainedLicenseApplication\frmListDetainedLicense.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="DetainedLicenses\frmListDetainedLicense.Designer.cs">
+    <Compile Include="Applications\ReleaseDetainedLicenseApplication\frmListDetainedLicense.Designer.cs">
       <DependentUpon>frmListDetainedLicense.cs</DependentUpon>
     </Compile>
     <Compile Include="Drivers\frmListDrivers.cs">
@@ -360,10 +360,10 @@
     <EmbeddedResource Include="Applications\ReplacementForDamagedOrLostLicense\frmReplacementForDamagedOrLostLicense.resx">
       <DependentUpon>frmReplacementForDamagedOrLostLicense.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="DetainedLicenses\frmDetainLicense.resx">
+    <EmbeddedResource Include="Licenses\DetainedLicenses\frmDetainLicense.resx">
       <DependentUpon>frmDetainLicense.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="DetainedLicenses\frmListDetainedLicense.resx">
+    <EmbeddedResource Include="Applications\ReleaseDetainedLicenseApplication\frmListDetainedLicense.resx">
       <DependentUpon>frmListDetainedLicense.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Drivers\frmListDrivers.resx">

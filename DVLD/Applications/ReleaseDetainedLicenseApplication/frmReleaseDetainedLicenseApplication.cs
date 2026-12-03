@@ -16,7 +16,7 @@ namespace DVLD.Applications.ReleaseDetainedLicenseApplication
 {
     public partial class frmReleaseDetainedLicenseApplication : Form
     {
-        clsDetainedLicense DetainedLicense ;
+        int _SelectedLicenseID = -1;
 
         public frmReleaseDetainedLicenseApplication()
         {
@@ -25,7 +25,9 @@ namespace DVLD.Applications.ReleaseDetainedLicenseApplication
         public frmReleaseDetainedLicenseApplication(int licenseID)
         {
             InitializeComponent();
-            ctrlLocalDriverLicenseInfoWithFilter1.LoadLicenseInfo(licenseID);
+            _SelectedLicenseID = licenseID;
+
+            ctrlLocalDriverLicenseInfoWithFilter1.LoadLicenseInfo(_SelectedLicenseID);
             ctrlLocalDriverLicenseInfoWithFilter1.FilterEnabled = false;
         }
 
@@ -44,20 +46,21 @@ namespace DVLD.Applications.ReleaseDetainedLicenseApplication
 
             if (LicenseID == -1)
                 return;
-            DetainedLicense = clsDetainedLicense.FindByLicenseID(LicenseID);
-            if (DetainedLicense == null)
+
+            
+            if (!ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.IsDetained)
             {
                 MessageBox.Show($"this License Is Not Detained ", "Not Detained", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 btnRelease.Enabled = false;
                 return;
             }
             decimal ApplicationFees = clsApplicationType.Find((int)clsApplication.enApplicationType.ReleaseDetainedDrivingLicsense).ApplicationFees;
-            lblDetainID.Text = DetainedLicense.DetainID.ToString();
-            lblDetainDate.Text = DetainedLicense.DetainDate.ToString("dd/MM/yyyy");
-            lblCreatedByUserName.Text = clsUser.FindByUserID(DetainedLicense.CreatedByUserID).UserName;
+            lblDetainID.Text = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.DetainedInfo.DetainID.ToString();
+            lblDetainDate.Text = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.DetainedInfo.DetainDate.ToString("dd/MM/yyyy");
+            lblCreatedByUserName.Text = clsUser.FindByUserID(ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.DetainedInfo.CreatedByUserID).UserName;
             lblApplicationFees.Text = ApplicationFees.ToString("0.00");
-            lblFineFees.Text = DetainedLicense.FineFees.ToString("0.00");
-            lblTotalFees.Text = (ApplicationFees + DetainedLicense.FineFees).ToString("0.00");
+            lblFineFees.Text = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.DetainedInfo.FineFees.ToString("0.00");
+            lblTotalFees.Text = (ApplicationFees + ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.DetainedInfo.FineFees).ToString("0.00");
             btnRelease.Enabled = true;
         }
 
@@ -66,18 +69,20 @@ namespace DVLD.Applications.ReleaseDetainedLicenseApplication
             if (DialogResult.No == MessageBox.Show("are you sure you want to Release License ?", "Release License", MessageBoxButtons.YesNo, MessageBoxIcon.Question))
                 return;
 
-            if (!DetainedLicense.ReleaseLicense(ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.DriverInfo.PersonID, clsGlobal.CurrentUser.UserID))
+            if (!ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.ReleaseDetainedLicense(clsGlobal.CurrentUser.UserID))
             {
                 MessageBox.Show("Failed to release the license.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            lblApplicationID.Text = DetainedLicense.ReleaseApplicationID.ToString();
-
-            ctrlLocalDriverLicenseInfoWithFilter1.FilterEnabled = false;
-            llblShowLicenseInfo.Enabled = true;
 
             MessageBox.Show("License released successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+            lblApplicationID.Text = ctrlLocalDriverLicenseInfoWithFilter1.LocalLicense.DetainedInfo.ReleaseApplicationID.ToString();
+
+            ctrlLocalDriverLicenseInfoWithFilter1.FilterEnabled = false;
+            llblShowLicenseInfo.Enabled = true;
             btnRelease.Enabled = false;
+
+
 
         }
 

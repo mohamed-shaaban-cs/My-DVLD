@@ -7,7 +7,7 @@ namespace DVLD_DataAccess
 {
     public static class clsDetainedLicenseData
     {
-        public static bool GetDetainedLicenseInfoByID(int DetainedID,ref int LicenseID,ref DateTime DetainDate,ref decimal FineFees,ref int CreatedByUserID,ref bool IsReleased,ref DateTime? ReleaseDate,ref int? ReleasedByUserID,ref int? ReleaseApplicationID)
+        public static bool GetDetainedLicenseInfoByID(int DetainedID,ref int LicenseID,ref DateTime DetainDate,ref decimal FineFees,ref int CreatedByUserID,ref bool IsReleased)
         {
             bool isFound = false;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
@@ -28,9 +28,6 @@ namespace DVLD_DataAccess
                     FineFees = Reader["FineFees"] != DBNull.Value ? (decimal)Reader["FineFees"] : 0.0m;
                     CreatedByUserID = Reader["CreatedByUserID"] != DBNull.Value ? (int)Reader["CreatedByUserID"] : -1;
                     IsReleased = Reader["IsReleased"] != DBNull.Value ? (bool)Reader["IsReleased"] : false;
-                    ReleaseDate = Reader["ReleasedDate"] != DBNull.Value ? (DateTime?)Reader["ReleasedDate"] : null;
-                    ReleasedByUserID = Reader["ReleasedByUserID"] != DBNull.Value ? (int?)Reader["ReleasedByUserID"] : null;
-                    ReleaseApplicationID = Reader["ReleasedApplicationID"] != DBNull.Value ? (int?)Reader["ReleasedApplicationID"] : null;
 
                 }
                 Reader.Close();
@@ -46,7 +43,7 @@ namespace DVLD_DataAccess
             }
             return isFound;
         }
-        public static bool GetDetainedLicenseInfoByLicenseID(int LicenseID,ref int DetainedID,ref DateTime DetainDate,ref decimal FineFees,ref int CreatedByUserID,ref bool IsReleased,ref DateTime? ReleaseDate,ref int? ReleasedByUserID,ref int? ReleaseApplicationID)
+        public static bool GetDetainedLicenseInfoByLicenseID(int LicenseID,ref int DetainedID,ref DateTime DetainDate,ref decimal FineFees,ref int CreatedByUserID,ref bool IsReleased)
         {
             bool isFound = false;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
@@ -67,9 +64,6 @@ namespace DVLD_DataAccess
                     FineFees = Reader["FineFees"] != DBNull.Value ? (decimal)Reader["FineFees"] : 0.0m;
                     CreatedByUserID = Reader["CreatedByUserID"] != DBNull.Value ? (int)Reader["CreatedByUserID"] : -1;
                     IsReleased = Reader["IsReleased"] != DBNull.Value ? (bool)Reader["IsReleased"] : false;
-                    ReleaseDate = Reader["ReleasedDate"] != DBNull.Value ? (DateTime?)Reader["ReleasedDate"] : null;
-                    ReleasedByUserID = Reader["ReleasedByUserID"] != DBNull.Value ? (int?)Reader["ReleasedByUserID"] : null;
-                    ReleaseApplicationID = Reader["ReleasedApplicationID"] != DBNull.Value ? (int?)Reader["ReleasedApplicationID"] : null;
 
                 }
                 Reader.Close();
@@ -86,12 +80,12 @@ namespace DVLD_DataAccess
             return isFound;
         }
 
-        public static int AddNewDetainedLicense(int LicenseID,DateTime DetainDate, decimal FineFees, int CreatedByUserID, bool IsReleased, DateTime? ReleaseDate, int? ReleasedByUserID, int? ReleaseApplicationID)
+        public static int AddNewDetainedLicense(int LicenseID,DateTime DetainDate, decimal FineFees, int CreatedByUserID, bool IsReleased)
         {
             int InsertedID = -1;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-            string query = @"INSERT INTO DetainedLicenses ([LicenseID], [DetainDate], [FineFees], [CreatedByUserID], [IsReleased], [ReleasedDate], [ReleasedByUserID], [ReleasedApplicationID])
-                             VALUES (@LicenseID, @DetainDate, @FineFees, @CreatedByUserID, @IsReleased, @ReleaseDate, @ReleasedByUserID, @ReleaseApplicationID);
+            string query = @"INSERT INTO DetainedLicenses ([LicenseID], [DetainDate], [FineFees], [CreatedByUserID], [IsReleased])
+                             VALUES (@LicenseID, @DetainDate, @FineFees, @CreatedByUserID, @IsReleased);
                              SELECT SCOPE_IDENTITY();";
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -100,9 +94,6 @@ namespace DVLD_DataAccess
             command.Parameters.AddWithValue("@FineFees", FineFees);
             command.Parameters.AddWithValue("@CreatedByUserID", CreatedByUserID);
             command.Parameters.AddWithValue("@IsReleased", IsReleased);
-            command.Parameters.AddWithValue("@ReleaseDate", (object)ReleaseDate ?? DBNull.Value);
-            command.Parameters.AddWithValue("@ReleasedByUserID", (object)ReleasedByUserID ?? DBNull.Value);
-            command.Parameters.AddWithValue("@ReleaseApplicationID", (object)ReleaseApplicationID ?? DBNull.Value);
 
 
             try
@@ -125,12 +116,12 @@ namespace DVLD_DataAccess
             return InsertedID;
         }
 
-        public static bool UpdateDetainedLicense(int DetainedLicenseID, int LicenseID, DateTime DetainDate, decimal FineFees, int CreatedByUserID, bool IsReleased, DateTime? ReleaseDate, int? ReleasedByUserID, int? ReleaseApplicationID)
+        public static bool UpdateDetainedLicense(int DetainedLicenseID, int LicenseID, DateTime DetainDate, decimal FineFees, int CreatedByUserID, bool IsReleased )
         {
             int rowsAffected = 0;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
             string query = @"UPDATE DetainedLicenses
-                             SET [LicenseID] = @LicenseID, [DetainDate] = @DetainDate, [FineFees] = @FineFees, [CreatedByUserID] = @CreatedByUserID, [IsReleased] = @IsReleased, [ReleasedDate] = @ReleaseDate, [ReleasedByUserID] = @ReleasedByUserID, [ReleasedApplicationID] = @ReleaseApplicationID
+                             SET [LicenseID] = @LicenseID, [DetainDate] = @DetainDate, [FineFees] = @FineFees, [CreatedByUserID] = @CreatedByUserID, [IsReleased] = @IsReleased
                              WHERE DetainedLicenseID = @DetainedLicenseID";
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -139,9 +130,37 @@ namespace DVLD_DataAccess
             command.Parameters.AddWithValue("@FineFees", FineFees);
             command.Parameters.AddWithValue("@CreatedByUserID", CreatedByUserID);
             command.Parameters.AddWithValue("@IsReleased", IsReleased);
-            command.Parameters.AddWithValue("@ReleaseDate", (object)ReleaseDate ?? DBNull.Value);
-            command.Parameters.AddWithValue("@ReleasedByUserID", (object)ReleasedByUserID ?? DBNull.Value);
-            command.Parameters.AddWithValue("@ReleaseApplicationID", (object)ReleaseApplicationID ?? DBNull.Value);
+
+            command.Parameters.AddWithValue("@DetainedLicenseID", DetainedLicenseID);
+
+            try
+            {
+                connection.Open();
+                rowsAffected = command.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                // Log Exception
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return (rowsAffected > 0);
+        }
+        public static bool ReleaseDetainedLicense(int DetainedLicenseID, DateTime ReleaseDate, int ReleasedByUserID, int ReleaseApplicationID)
+        {
+            int rowsAffected = 0;
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            string query = @"UPDATE DetainedLicenses
+                             SET  [IsReleased] = 1, [ReleasedDate] = @ReleaseDate, [ReleasedByUserID] = @ReleasedByUserID, [ReleasedApplicationID] = @ReleaseApplicationID
+                             WHERE DetainedLicenseID = @DetainedLicenseID";
+            SqlCommand command = new SqlCommand(query, connection);
+
+
+            command.Parameters.AddWithValue("@ReleaseDate", ReleaseDate );
+            command.Parameters.AddWithValue("@ReleasedByUserID", ReleasedByUserID);
+            command.Parameters.AddWithValue("@ReleaseApplicationID", ReleaseApplicationID);
 
             command.Parameters.AddWithValue("@DetainedLicenseID", DetainedLicenseID);
 
