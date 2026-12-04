@@ -161,10 +161,7 @@ namespace DVLD.DetainedLicenses
 
         private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
         {
-            if ((bool)dgvList.SelectedRows[0].Cells["IsReleased"].Value)
-                ReleaseDetainedLicense.Enabled = false;
-            else
-                ReleaseDetainedLicense.Enabled = true;
+            ReleaseDetainedLicense.Enabled = (!(bool)dgvList.SelectedRows[0].Cells["IsReleased"].Value);
         }
 
         private void ReleaseDetainedLicense_Click_1(object sender, EventArgs e)
