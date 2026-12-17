@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
+using Microsoft.Win32;
 
 namespace DVLD.Global_Classes
 {
@@ -15,26 +16,17 @@ namespace DVLD.Global_Classes
 
         public static bool RememberUsernameAndPassword(string username, string password)
         {
+                string KeyPath = @"HKEY_CURRENT_USER\SOFTWARE\DVLD";
+                string ValueName = "CredentialData";
+                string DataToSave = "";
+
+                if (username != "")
+                    DataToSave = clsCryptoHelper.AESEncrypt(string.Join("#//#", username.ToString(), password.ToString()));
+
             try
             {
-                string CurrentDirectory = System.IO.Directory.GetCurrentDirectory();
-                string filePath = CurrentDirectory + "\\data.txt";
-
-                if(username == "" && File.Exists(filePath))
-                {
-                    File.Delete(filePath);
-                    return true;
-                }
-
-                string DataToSave = clsCryptoHelper.AESEncrypt($"{username}#//#{password}");
-
-
-                //Create a StreamWriter to write to the file
-                using (StreamWriter writer = new StreamWriter(filePath))
-                {
-                    writer.WriteLine(DataToSave);
-                    return true;
-                }
+                Registry.SetValue(KeyPath, ValueName, DataToSave);
+                return true;
             }
             catch (Exception ex)
             {
@@ -45,29 +37,25 @@ namespace DVLD.Global_Classes
 
         public static bool GetStoredCredential(ref string username,ref string password)
         {
+            string KeyPath = @"HKEY_CURRENT_USER\SOFTWARE\DVLD";
+            string ValueName = "CredentialData";
             try
             {
-                string CurrentDirectory = System.IO.Directory.GetCurrentDirectory();
-                string filePath = CurrentDirectory + "\\data.txt";
+                string Credential = Registry.GetValue(KeyPath, ValueName, null) as string;
 
-                if (!File.Exists(filePath))
+                if (Credential == "")
                     return false;
 
-                using (StreamReader reader = new StreamReader(filePath))
-                {
-                    string line = reader.ReadLine();
+                string DecryptedCredential = clsCryptoHelper.AESDecrypt(Credential);
+                string[] Result = DecryptedCredential.Split(new string[] { "#//#" }, StringSplitOptions.None);
 
-                    string DecryptedLine = clsCryptoHelper.AESDecrypt(line);
-                    string[] Result = DecryptedLine.Split(new string[] { "#//#" }, StringSplitOptions.None);
+                username = Result[0];
+                password = Result[1];
 
-                    username = Result[0];
-                    password = Result[1];
-
-                    return true;
-                }
+                return true;
 
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show($"An error occurred: {ex.Message}");
                 return false;

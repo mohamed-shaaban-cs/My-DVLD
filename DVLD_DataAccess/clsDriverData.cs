@@ -7,38 +7,39 @@ namespace DVLD_DataAccess
 {
     public static class clsDriverData
     {
-        public static bool GetDriverInfoByID(int DriverID, ref int PersonID,ref int CreatedByUserID,ref DateTime CreatedDate)
+        public static bool GetDriverInfoByID(int DriverID, ref int PersonID, ref int CreatedByUserID, ref DateTime CreatedDate)
         {
             bool isFound = false;
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-            string query = "SELECT * FROM Drivers WHERE DriverID = @DriverID";
-            SqlCommand command = new SqlCommand(query, connection);
-            command.Parameters.AddWithValue("@DriverID", DriverID);
-
-            try
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
             {
-                connection.Open();
-                SqlDataReader Reader = command.ExecuteReader();
-                if (Reader.Read())
+                string query = "SELECT * FROM Drivers WHERE DriverID = @DriverID";
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    isFound = true;
-                    PersonID = Reader["PersonID"] != DBNull.Value ? (int)Reader["PersonID"] : -1;
-                    CreatedByUserID = Reader["CreatedByUserID"] != DBNull.Value ? (int)Reader["CreatedByUserID"] : -1;
-                    CreatedDate = Reader["CreatedDate"] != DBNull.Value ? (DateTime)Reader["CreatedDate"] : DateTime.Now;
+                    command.Parameters.AddWithValue("@DriverID", DriverID);
 
+                    try
+                    {
+                        connection.Open();
+                        using (SqlDataReader Reader = command.ExecuteReader())
+                        {
+                            if (Reader.Read())
+                            {
+                                isFound = true;
+                                PersonID = Reader["PersonID"] != DBNull.Value ? (int)Reader["PersonID"] : -1;
+                                CreatedByUserID = Reader["CreatedByUserID"] != DBNull.Value ? (int)Reader["CreatedByUserID"] : -1;
+                                CreatedDate = Reader["CreatedDate"] != DBNull.Value ? (DateTime)Reader["CreatedDate"] : DateTime.Now;
+
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        // Log Exception
+                        isFound = false;
+                    }
+                    return isFound;
                 }
-                Reader.Close();
             }
-            catch (Exception ex)
-            {
-                // Log Exception
-                isFound = false;
-            }
-            finally
-            {
-                connection.Close();
-            }
-            return isFound;
         }
         public static bool GetDriverInfoByPersonID(int PersonID, ref int DriverID,ref int CreatedByUserID,ref DateTime CreatedDate)
         {
