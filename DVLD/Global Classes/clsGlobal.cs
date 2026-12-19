@@ -17,12 +17,47 @@ namespace DVLD.Global_Classes
         public static bool RememberUsernameAndPassword(string username, string password)
         {
                 string KeyPath = @"HKEY_CURRENT_USER\SOFTWARE\DVLD";
+                string ShortKeyPath = @"SOFTWARE\DVLD";
                 string ValueName = "CredentialData";
                 string DataToSave = "";
 
-                if (username != "")
-                    DataToSave = clsCryptoHelper.AESEncrypt(string.Join("#//#", username.ToString(), password.ToString()));
+            if (username == "")
+            {
+                try
+                {
+                    using (RegistryKey baseKay = RegistryKey.OpenBaseKey(RegistryHive.CurrentUser, RegistryView.Registry64))
+                    {
+                        using (RegistryKey key = baseKay.OpenSubKey(ShortKeyPath, true))
+                        {
+                            if(key != null)
+                            {
+                                if (key.GetValue(ValueName) != null)
+                                {
+                                    //Delete the specified value
+                                    key.DeleteValue(ValueName, true);
+                                    return true;
 
+                                }  
+                                return false;
+                            
+                            }
+                            
+                        }
+                    }
+                }
+                catch (UnauthorizedAccessException)
+                {
+                    MessageBox.Show("UnauthorizedAccessException: Run the program with administrative privileges.");
+                    return false;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"An error occurred: {ex.Message}");
+                    return false;
+                }
+            }
+
+            DataToSave = clsCryptoHelper.AESEncrypt(string.Join("#//#", username.ToString(), password.ToString()));
             try
             {
                 Registry.SetValue(KeyPath, ValueName, DataToSave);
@@ -43,7 +78,7 @@ namespace DVLD.Global_Classes
             {
                 string Credential = Registry.GetValue(KeyPath, ValueName, null) as string;
 
-                if (Credential == "")
+                if (Credential == null)
                     return false;
 
                 string DecryptedCredential = clsCryptoHelper.AESDecrypt(Credential);

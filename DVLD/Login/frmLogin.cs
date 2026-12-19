@@ -16,8 +16,6 @@ namespace DVLD.Login
 {
     public partial class frmLogin : Form
     {
-         string UserSttingsFilePath = "user_settings.txt";
- 
         public frmLogin()
         {
             InitializeComponent();
@@ -37,35 +35,6 @@ namespace DVLD.Login
             else
                 cbRememberMe.Checked = false;
 
-        }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private bool LogIn()
-        {
-            
-            if (string.IsNullOrEmpty(txtUserName.Text) || string.IsNullOrEmpty(txtPassword.Text))
-            {
-                MessageBox.Show("Please enter both username and password.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
-            }
-            if (!clsUser.IsUserAndPasswordExist(txtUserName.Text, txtPassword.Text))
-            {
-                // Login failed
-                MessageBox.Show("Invalid username or password.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
-            }
-            if (!clsUser.IsUserActive(txtUserName.Text))
-            {
-                //Login failed
-                MessageBox.Show("Your Account is Deactivated.Please Contact Your Administrator.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
-            }
-            //clsGlobal.CurrentUser = clsUser.FindByPersonID(txtUserName.Text);
-            return true;
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
