@@ -9,21 +9,28 @@ namespace Utilities
 {
     public class clsEventLogger
     {
-        static string SourceName = "DVLD";
-        static public void WriteEntryWindowsEventLog(Exception ex)
+        private static string SourceName = "DVLD";
+
+         static public void LogError(Exception ex)
         {
             string massage =
                 $"Excption: {ex.Message}\n\n" +
                 $"Type: {ex.GetType().FullName}\n\n" +
                 $"Stack Trace: \n{ex.StackTrace}";
 
+            LogErrorInEventViewer(massage);
+        }
 
+        static void LogErrorInEventViewer(string massage)
+        {
             //Create event Source if it does not Exist.
             if (!EventLog.SourceExists(SourceName))
             {
                 EventLog.CreateEventSource(SourceName, "Application");
             }
+
             EventLog.WriteEntry(SourceName, massage, EventLogEntryType.Error);
+
         }
     }
 }

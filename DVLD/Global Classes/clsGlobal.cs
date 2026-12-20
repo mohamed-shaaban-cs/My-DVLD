@@ -14,7 +14,7 @@ namespace DVLD.Global_Classes
     {
         public static clsUser CurrentUser = new clsUser();
 
-        public static bool RememberUsernameAndPassword(string username, string password)
+        public static void RememberUsernameAndPassword(string username, string password)
         {
                 string KeyPath = @"HKEY_CURRENT_USER\SOFTWARE\DVLD";
                 string ShortKeyPath = @"SOFTWARE\DVLD";
@@ -35,10 +35,9 @@ namespace DVLD.Global_Classes
                                 {
                                     //Delete the specified value
                                     key.DeleteValue(ValueName, true);
-                                    return true;
-
                                 }  
-                                return false;
+
+                                return;
                             
                             }
                             
@@ -48,12 +47,12 @@ namespace DVLD.Global_Classes
                 catch (UnauthorizedAccessException)
                 {
                     MessageBox.Show("UnauthorizedAccessException: Run the program with administrative privileges.");
-                    return false;
+                    return;
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show($"An error occurred: {ex.Message}");
-                    return false;
+                    return;
                 }
             }
 
@@ -61,12 +60,12 @@ namespace DVLD.Global_Classes
             try
             {
                 Registry.SetValue(KeyPath, ValueName, DataToSave);
-                return true;
+                return;
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"An error occurred: {ex.Message}");
-                return false;
+                return;
             }
         }
 

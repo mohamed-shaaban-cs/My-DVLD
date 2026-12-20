@@ -1,5 +1,7 @@
 <Solution>
+  <Project Path="ConsoleTestRunner/ConsoleTestRunner.csproj" Id="5d6de1d9-3ecc-4653-a108-01051dea4491" />
   <Project Path="DVLD/DVLD.csproj" Id="49866e01-5a5b-4b66-a945-65a3bfb72d55" />
   <Project Path="DVLD_Buisness/DVLD_Business.csproj" Id="5b6eeb73-3bd7-4816-a2b8-976bec74d93a" />
   <Project Path="DVLD_DataAccess/DVLD_DataAccess.csproj" Id="73c085ff-e5c4-4da8-ac48-021501f6972a" />
+  <Project Path="Utilities/Utilities.csproj" Id="d335ba66-c379-43e3-8a5a-e87752441dd5" />
 </Solution>
