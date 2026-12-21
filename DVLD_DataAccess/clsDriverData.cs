@@ -2,6 +2,7 @@
 using System;
 using System.Data;
 using System.Data.SqlClient;
+using Utilities;
 
 namespace DVLD_DataAccess
 {
@@ -34,7 +35,7 @@ namespace DVLD_DataAccess
                     }
                     catch (Exception ex)
                     {
-                        // Log Exception
+                        clsEventLogger.LogError(ex);
                         isFound = false;
                     }
                     return isFound;
@@ -65,7 +66,7 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                // Log Exception
+                clsEventLogger.LogError(ex);
                 isFound = false;
             }
             finally
@@ -100,7 +101,7 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                // Log Exception
+                clsEventLogger.LogError(ex);
             }
             finally
             {
@@ -130,7 +131,7 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                // Log Exception
+                clsEventLogger.LogError(ex);
             }
             finally
             {
@@ -154,7 +155,7 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                // Log Exception
+                clsEventLogger.LogError(ex);
             }
             finally
             {
@@ -182,7 +183,7 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                // Log Exception
+                clsEventLogger.LogError(ex);
             }
             finally
             {
@@ -210,7 +211,7 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                // Log Exception
+                clsEventLogger.LogError(ex);
             }
             finally
             {
