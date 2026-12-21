@@ -1,6 +1,7 @@
 using System;
 using System.Data;
 using System.Data.SqlClient;
+using Utilities;
 
 namespace DVLD_DataAccess
 {
@@ -36,7 +37,7 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                // Log Exception
+                clsEventLogger.LogError(ex);
                 isFound = false;
             }
             finally
@@ -75,7 +76,7 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                // Log Exception
+                clsEventLogger.LogError(ex);
             }
             finally
             {
@@ -110,7 +111,7 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                // Log Exception
+                clsEventLogger.LogError(ex);
             }
             finally
             {
@@ -134,7 +135,7 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                // Log Exception
+                clsEventLogger.LogError(ex);
             }
             finally
             {
@@ -219,7 +220,7 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                // Log Exception
+                clsEventLogger.LogError(ex);
             }
             finally
             {
@@ -228,10 +229,7 @@ namespace DVLD_DataAccess
             return ApplicationID;
         }
 
-        public static bool DoesPersonHaveActiveApplicatino(int PersonID , int ApplicationTypeID)
-        {
-            return (GetActiveApplicationID(PersonID, ApplicationTypeID) != -1);
-        }
+        
 
         public static int GetActiveApplicationIDForLicenseClass(int PersonID,int ApplicationTypeID,int LicenseClassID)
         {
@@ -260,17 +258,13 @@ namespace DVLD_DataAccess
             }
             catch (Exception ex)
             {
-                // Log Exception
+                clsEventLogger.LogError(ex);
             }
             finally
             {
                 connection.Close();
             }
             return ApplicationID;
-        }
-        public static bool DoesPersonHaveActiveApplicatinoForLicenseClass(int PersonID , int ApplicationTypeID, int LicenseClassID)
-        {
-            return GetActiveApplicationIDForLicenseClass(PersonID, ApplicationTypeID, LicenseClassID) != -1;
         }
 
         public static bool UpdateStatus(int ApplicationID, byte NewStatus)

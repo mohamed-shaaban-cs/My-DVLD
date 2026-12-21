@@ -217,12 +217,12 @@ namespace DVLD_BusinessLogic
 
         public static bool DosePersonHaveActiveApplication(int PersonID, int ApplicationTypeID)
         {
-            return clsApplicationData.DoesPersonHaveActiveApplicatino(PersonID, ApplicationTypeID);
+            return (clsApplicationData.GetActiveApplicationID(PersonID, ApplicationTypeID) != -1);
         }
 
         public bool DosePersonHaveActiveApplication(int PersonID)
         {
-            return clsApplicationData.DoesPersonHaveActiveApplicatino(PersonID, ApplicationTypeID);
+            return DosePersonHaveActiveApplication(PersonID, ApplicationTypeID);
         }
 
         public static int GetActiveApplicationID(int PersonID, clsApplication.enApplicationType ApplicationType)
@@ -236,7 +236,7 @@ namespace DVLD_BusinessLogic
         }
         public static bool DoesPersonHaveActiveApplicationForLicenseClass(int PersonID, clsApplication.enApplicationType ApplicationType, int LicenseClassID)
         {
-            return clsApplicationData.DoesPersonHaveActiveApplicatinoForLicenseClass(PersonID, (byte)ApplicationType, LicenseClassID);
+            return clsApplicationData.GetActiveApplicationIDForLicenseClass(PersonID, (int)ApplicationType, LicenseClassID) != -1;
         }
         public int GetActiveApplicationID(clsApplication.enApplicationType ApplicationType)
         {
