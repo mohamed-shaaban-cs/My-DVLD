@@ -1,6 +1,7 @@
 
 using System;
 using System.Data;
+using DVLD_Buisness;
 using DVLD_DataAccess; // تأكد إن ده نفس اسم الـ Namespace بتاع طبقة الداتا عندك
 
 namespace DVLD_BusinessLogic
@@ -46,14 +47,14 @@ namespace DVLD_BusinessLogic
         private bool _AddNewUser()
         {
 
-            this.UserID = clsUserData.AddNewUser(this.PersonID, this.UserName, this.Password, this.IsActive);
+            this.UserID = clsUserData.AddNewUser(this.PersonID, this.UserName, clsSecurity.ComputeHash(this.Password), this.IsActive);
             return (this.UserID != -1);
         }
 
         private bool _UpdateUser()
         {
 
-            return clsUserData.UpdateUser(this.UserID, this.PersonID, this.UserName, this.Password, this.IsActive);
+            return clsUserData.UpdateUser(this.UserID, this.PersonID, this.UserName,clsSecurity.ComputeHash(this.Password), this.IsActive);
         }
 
         public static clsUser FindByUserID(int UserID)
@@ -88,12 +89,13 @@ namespace DVLD_BusinessLogic
         }
         public static clsUser FindByUsernameAndPassword(string Username,string Password)
         {
+            
             int PersonID = -1;
             int UserID = -1;
             bool IsActive = false;
 
 
-            bool IsFound = clsUserData.GetUserInfoByUsernameAndPassword(Username, Password, ref UserID, ref PersonID, ref IsActive);
+            bool IsFound = clsUserData.GetUserInfoByUsernameAndPassword(Username,clsSecurity.ComputeHash(Password), ref UserID, ref PersonID, ref IsActive);
 
             if (IsFound)
                 return new clsUser(UserID, PersonID, Username, Password, IsActive);
@@ -128,12 +130,6 @@ namespace DVLD_BusinessLogic
         {
 
             return clsUserData.IsPersonHasAccount(PersonID);
-        }
-
-        public static bool IsUserAndPasswordExist(string UserName, string Password)
-        {
-
-            return clsUserData.IsUserAndPasswordExist(UserName, Password);
         }
 
         public static bool IsUserActive(string UserName)
