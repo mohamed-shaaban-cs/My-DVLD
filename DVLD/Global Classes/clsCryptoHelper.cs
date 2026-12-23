@@ -9,61 +9,49 @@ namespace DVLD
 {
     public class clsCryptoHelper
     {
-        private static readonly byte[] Key = Encoding.UTF8.GetBytes("65501427771183305900947904142954");
-        private static readonly byte[] IV = Encoding.UTF8.GetBytes("2212163617609024");
-
-        
-        public static string AESEncrypt(string text)
+        public static string AESEncrypt(string Plaintext, string Key)
         {
             // return the Encryption Text
-            try
+            using (var aes = Aes.Create())
             {
-                using (var aes = Aes.Create())
-                {
-                    aes.Key = Key;
-                    aes.IV = IV;
+                aes.Key = Encoding.UTF8.GetBytes(Key);
+                aes.IV = new byte[aes.BlockSize / 8];
 
-                    byte[] textBytes = Encoding.UTF8.GetBytes(text);
-                    using (ICryptoTransform encryptor = aes.CreateEncryptor())
+
+                ICryptoTransform encryptor = aes.CreateEncryptor();
+
+                using (var msEncrypt = new System.IO.MemoryStream())
+                {
+                    using (var csEncrypt = new CryptoStream(msEncrypt, encryptor, CryptoStreamMode.Write))
+                    using (var swEnrypt = new StreamWriter(csEncrypt))
                     {
-                        byte[] encryptedBytes = encryptor.TransformFinalBlock(textBytes, 0, textBytes.Length);
-                        string encryptedBase64 = Convert.ToBase64String(encryptedBytes);
-                        return encryptedBase64;
+                        swEnrypt.Write(Plaintext);
                     }
+
+                    return Convert.ToBase64String(msEncrypt.ToArray());
                 }
-                
             }
-            catch (Exception ex)
-            {
-                // Handle exception
-            }
-            return null;
         }
 
-        public static string AESDecrypt(string EncryptionText)
+        public static string AESDecrypt(string cipherText, string Key)
         {
-            //return the Text
-            try
+
+            byte[] encryptedBytes = Convert.FromBase64String(cipherText);
+            using (var aes = Aes.Create())
             {
-                
-                
-                byte[] encryptedBytes = Convert.FromBase64String(EncryptionText);
-                using (var aes = Aes.Create())
+                aes.Key = Encoding.UTF8.GetBytes(Key);
+                aes.IV = new byte[aes.BlockSize / 8];
+                ICryptoTransform decryptor = aes.CreateDecryptor();
+
+                using (var msDecrypt = new System.IO.MemoryStream(Convert.FromBase64String(cipherText)))
+                using (var csDecrypt = new CryptoStream(msDecrypt, decryptor, CryptoStreamMode.Read))
+                using (var srEnrypt = new StreamReader(csDecrypt))
                 {
-                    aes.Key = Key;
-                    aes.IV = IV;
-                    using (ICryptoTransform decryptor = aes.CreateDecryptor())
-                    {
-                        byte[] decryptedBytes = decryptor.TransformFinalBlock(encryptedBytes, 0, encryptedBytes.Length);
-                        return Encoding.UTF8.GetString(decryptedBytes);
-                    }
-                } 
-            }
-            catch (Exception ex)
-            {
-                // Handle exception
-                return null;
+                    return srEnrypt.ReadToEnd();
+                }
+
             }
         }
     }
 }
+

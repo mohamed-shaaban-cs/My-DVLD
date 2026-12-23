@@ -14,6 +14,7 @@ namespace DVLD.Global_Classes
     {
         public static clsUser CurrentUser = new clsUser();
 
+        private static string Key = "65501427771183305900947904142954";
         public static void RememberUsernameAndPassword(string username, string password)
         {
                 string KeyPath = @"HKEY_CURRENT_USER\SOFTWARE\DVLD";
@@ -56,7 +57,7 @@ namespace DVLD.Global_Classes
                 }
             }
 
-            DataToSave = clsCryptoHelper.AESEncrypt(string.Join("#//#", username.ToString(), password.ToString()));
+            DataToSave = clsCryptoHelper.AESEncrypt(string.Join("#//#", username.ToString(), password.ToString()),Key);
             try
             {
                 Registry.SetValue(KeyPath, ValueName, DataToSave);
@@ -80,7 +81,7 @@ namespace DVLD.Global_Classes
                 if (Credential == null)
                     return false;
 
-                string DecryptedCredential = clsCryptoHelper.AESDecrypt(Credential);
+                string DecryptedCredential = clsCryptoHelper.AESDecrypt(Credential,Key);
                 string[] Result = DecryptedCredential.Split(new string[] { "#//#" }, StringSplitOptions.None);
 
                 username = Result[0];
